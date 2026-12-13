@@ -23,23 +23,26 @@ import { bossLooming, bossStrip, bossDefeated } from './art/boss-that-looks-evil
 import { bloomArch, flowerBed } from './art/victory-garden-celebration.js';
 import { draftStrip } from './reward/draft-one-of-three-you-can-read.js';
 import { foretoldLine, foretoldNames, foretoldCount } from './forecast/foretold-draws-you-can-plan.js';
+import { seasonOfRoom, seasonWheel, bloomValue } from './plan/season-wheel-turns-every-room.js';
+import { seedValue } from './plan/two-plans-one-decision.js';
 
 const stage = document.getElementById('stage');
 const params = new URLSearchParams(location.search);
 const shot = params.get('shot') || '';
 
 const HAND = [
-  { name: 'Thorn Strike', cost: 1, dmg: 14, hue: '#b02020', text: 'Deal 14. Bloom 10.', seed: 'SEED → +10 NEXT ROOM' },
-  { name: 'Petal Guard', cost: 1, block: 16, hue: '#d96aa0', text: 'Block 16. Draw 1.', seed: 'SEED → +10 NEXT ROOM' },
-  { name: 'Root Snare', cost: 2, dmg: 18, hue: '#2c5b4a', text: 'Deal 18. Intent −6.', seed: 'SEED → +14 NEXT ROOM' },
-  { name: 'Moon Harvest', cost: 1, dmg: 9, hue: '#5b2a6e', text: 'Deal 9. +1 Energy.', seed: 'SEED → +10 NEXT ROOM' },
-  { name: 'Ember Bloom', cost: 2, dmg: 22, hue: '#e07a2a', text: 'Deal 22. Bloom ×2.', seed: 'SEED → +14 NEXT ROOM' }
+  { name: 'Thorn Strike', cost: 1, dmg: 14, hue: '#b02020', text: 'Deal 14. Bloom 10.' },
+  { name: 'Petal Guard', cost: 1, block: 16, hue: '#d96aa0', text: 'Block 16. Draw 1.' },
+  { name: 'Root Snare', cost: 2, dmg: 18, hue: '#2c5b4a', text: 'Deal 18. Intent −6.' },
+  { name: 'Moon Harvest', cost: 1, dmg: 9, hue: '#5b2a6e', text: 'Deal 9. +1 Energy.' },
+  { name: 'Ember Bloom', cost: 2, dmg: 22, hue: '#e07a2a', text: 'Deal 22. Bloom ×2.' }
 ];
 
 function freshState() {
   return {
     room: 17, hp: 64, maxHp: 80, gold: 187, energy: 3, block: 16, turn: 3,
-    deck: 24, discard: 9, hand: HAND.map(c => ({ ...c })),
+    blockSource: 'Petal Guard sprout, room 16',
+    deck: 24, draw: 7, discard: 9, hand: HAND.map(c => ({ ...c })),
     blooms: [{ name: 'Thorn Strike', value: 10 }, { name: 'Petal Guard', value: 10 }, { name: 'Root Snare', value: 14 }],
     plantedNext: [],
     foes: [
@@ -82,26 +85,26 @@ function renderCombat() {
       <span class="cost">${c.cost}</span>${playOrderBadge(lethal, c.name)}${rarityBadge(c)}<h3>${c.name}</h3>
       <div class="art">${cardScene(c.name, c.hue)}</div>
       <div class="big">${c.dmg || c.block}<small> ${c.dmg ? 'DAMAGE' : 'BLOCK'}</small></div>
-      <p>${c.text}</p><div class="seed">${c.seed}</div>
+      <p>${c.text}</p><div class="seed">SEED${seedValue(c)}→BLOOM${bloomValue(seedValue(c))} RM${state.room + 2}</div>
     </button>`).join('');
   stage.innerHTML = `
     <div class="moon"></div><div class="hills"></div><div class="ground"></div>${gardenBackdrop()}${bossLooming()}
     ${topbar()}
     <div class="plan"><div class="lethalbanner${lethal.lethal ? '' : ' short'}">${lethal.html}</div>
-      <div class="stakes">EVERY CARD YOU DO NOT PLAY IS PLANTED — IT BLOOMS IN THE NEXT ROOM</div>
+      <div class="stakes">PLANTED CARDS GROW SEED → SPROUT → BLOOM — THE SEASON IT BLOOMS DECIDES THE GIFT · ${seasonOfRoom(state.room).glyph} ${seasonOfRoom(state.room).name} NOW</div>
       <div class="line">${plan.html}</div>
       <div class="forecast">${intentConsequence(state, plan.short, lethal)}</div>
       <div class="foretold">${foretoldLine(state)}</div></div>
-    <div class="seednote"><h4>PLANTED LAST ROOM</h4><p><b>${state.blooms.length} blooms open</b><br>worth <b>+${plan.bloom}</b> this turn.<br>End turn plants <b>${plan.planted} seeds</b> worth <b>+${plan.nextBloom}</b>.</p>${charmStrip()}${activeLawChip()}</div>
+    <div class="seednote"><h4>THE GROWING BED</h4><p class="growline"><b>${state.blooms.length} blooms +${plan.bloom}</b> open. After ①② plant <b>${plan.planted}</b>: sprout ${state.room + 1}, bloom ${plan.growRoom} <b>+${plan.nextBloom}</b> · ${plan.growGift}.</p>${seasonWheel(state.room)}${charmStrip()}${activeLawChip()}</div>
     <div class="keeper">${keeperSvg()}</div>
-    ${blockShield(state.block)}
+    ${blockShield(state.block)}<div class="blocksource" style="position:absolute;left:298px;top:396px;width:170px">⛨ ${state.block} · ${state.blockSource}</div>
     <div class="bloomrow">${blooms}</div>
     ${foes}
     ${state.lastHit ? damageFloater(state.lastHit.amount, state.lastHit.x, state.lastHit.y) : ''}
     <div class="energy"><b>${state.energy}</b><span>ENERGY</span></div>
-    <div class="piles"><div class="pile"><b>${state.deck}</b>DRAW</div><div class="pile"><b>${state.discard}</b>DISCARD</div></div>
+    <div class="piles"><div class="pile"><b>${state.draw}</b>DRAW</div><div class="pile"><b>${state.discard}</b>DISCARD</div></div>
     <div class="hand">${cards}</div>
-    <button class="endturn" id="endturn">END TURN<small>plant ${state.hand.length} seeds → room ${state.room + 1}</small></button>
+    <button class="endturn" id="endturn">END TURN<small>plant ${plan.planted} → bloom RM${plan.growRoom} +${plan.nextBloom}</small></button>
     ${footer()}`;
   stage.querySelectorAll('[data-play]').forEach(el => el.addEventListener('click', () => playCard(+el.dataset.play)));
   document.getElementById('endturn').addEventListener('click', endTurn);
@@ -123,10 +126,14 @@ function playCard(i) {
 }
 function endTurn() {
   const planted = plantUnplayed(state);
+  state.discard += state.blooms.length;
   state.room += 1;
   state.turn = 1;
   state.energy = 3;
   state.block = 0;
+  state.blockSource = '';
+  if (state.draw < 5) { state.draw += state.discard; state.discard = 0; }
+  state.draw -= 5;
   state.hand = HAND.map(c => ({ ...c }));
   bloomInRoom(state);
   state.lastHit = null;
@@ -147,15 +154,15 @@ function renderMap() {
   const nodes = Array.from({ length: 51 }, (_, k) => {
     const i = k + 1; const [g, label] = roomKind(i);
     const cls = i < state.room ? 'done' : i === state.room ? 'now' : i === 51 ? 'boss' : '';
-    const planted = i === state.room + 1 ? ' planted' : '';
+    const planted = i === state.room + 1 ? ' sprout' : i === state.room + 2 ? ' bloomroom' : '';
     return `<div class="node ${cls}${planted}">${g}<small>${i} ${label}</small></div>`;
   }).join('');
   stage.innerHTML = `<div class="moon"></div><div class="hills"></div><div class="ground"></div>${gardenBackdrop()}${topbar()}
-    <div class="panel mapwrap"><h4>THE VAULT GARDEN · 51 ROOMS · SEEDS BLOOM NEXT ROOM</h4>
+    <div class="panel mapwrap"><h4>THE VAULT GARDEN · 51 ROOMS · SEASONS TURN EVERY ROOM</h4>
       <h2>Room ${state.room} of 51 — ${BOSS_NAMES[6]} waits at 51</h2>
       <div class="mapgrid">${nodes}</div>
-      <div class="maplegend"><span><i class="lg-done"></i>cleared</span><span><i class="lg-now"></i>you are here</span><span><i class="lg-planted"></i>seeds bloom here</span><span><i class="lg-boss"></i>boss at 51</span></div>
-      <p style="margin-top:7px;font-size:17px">✿ <b>${state.hand.length} seeds</b> planted here bloom next room for <b>+${twoPlans(state).nextBloom}</b>. The map is part of your hand.</p>
+      <div class="maplegend"><span><i class="lg-done"></i>cleared</span><span><i class="lg-now"></i>here · ${seasonOfRoom(state.room).name}</span><span><i class="lg-sprout"></i>sprout ${state.room + 1} ${seasonOfRoom(state.room + 1).name}</span><span><i class="lg-planted"></i>bloom ${state.room + 2} ${seasonOfRoom(state.room + 2).name}</span><span><i class="lg-boss"></i>boss at 51</span></div>
+      <p style="margin-top:7px;font-size:17px">✿ After the lethal line, <b>${twoPlans(state).planted} seeds</b> sprout RM ${state.room + 1} and bloom RM ${twoPlans(state).growRoom} for <b>+${twoPlans(state).nextBloom}</b> · ${twoPlans(state).growGift}. Plant in spring, harvest in autumn.</p>
       ${eliteRouteStrip(state)}${bossStrip()}${draftStrip(state, foretoldNames())}</div>
     <div class="panel codex"><h4>CODEX — COUNTED DEPTH</h4><h2>${c.counted.toLocaleString('en-US')} counted things</h2>
       <div class="row"><span>Cards</span><b>${c.cards}</b></div>
@@ -175,11 +182,12 @@ function renderMenu() {
   stage.innerHTML = `<div class="moon"></div><div class="hills"></div><div class="ground"></div>${gardenBackdrop()}
     <div class="panel menuwrap"><h4>A ROGUELIKE DECKBUILDER · ${c.cards} CARDS · ${c.rooms} ROOMS</h4>
       <h1>PETALVAULT</h1>
-      <div class="tag">Every card you do not play is planted — and blooms in the next room.</div>
+      <div class="tag">Plant a card and it grows — seed, sprout, bloom. The season it blooms in decides the gift.</div>
+      ${seasonWheel(17)}
       <div class="modes"><span class="modechip">Seedling · 51 rooms</span><span class="modechip on">Vault · 12 bosses</span><span class="modechip">Nightmare · intent +3</span></div>
       ${bossStrip()}
       <div class="keepers">
-        <div class="keepercard"><div class="face">${keeperPortrait('mira')}</div><h3>Mira, Seedkeeper</h3><p>Planted cards bloom for +4 more. Starts with Thorn Strike ×3.</p>${keeperStats('mira')}</div>
+        <div class="keepercard"><div class="face">${keeperPortrait('mira')}</div><h3>Mira, Seedkeeper</h3><p>Planted cards grow +2 a stage. Starts with Thorn Strike ×3.</p>${keeperStats('mira')}</div>
         <div class="keepercard"><div class="face">${keeperPortrait('nox')}</div><h3>Nox, Night Gardener</h3><p>Draw 1 whenever a bloom opens. Starts with Moon Harvest ×3.</p>${keeperStats('nox')}</div>
         <div class="keepercard"><div class="face">${keeperPortrait('bram')}</div><h3>Bram, Ember Pruner</h3><p>Burn a planted seed for 12 damage. Starts with Ember Bloom ×3.</p>${keeperStats('bram')}</div>
       </div>
@@ -194,9 +202,9 @@ function renderWon() {
   stage.innerHTML = `<div class="moon"></div><div class="hills"></div><div class="ground"></div>${gardenBackdrop()}${topbar(false)}
     <div class="panel ledger">${bloomArch()}${fallingPetals()}${flowerBed()}
       <div class="wonhero">
-        <div class="wonkeeper">${keeperSvg()}<span class="herochip">MIRA · ♥ 64/80</span></div>
+        <div class="wonkeeper">${keeperSvg()}<span class="herochip">MIRA · ♥ 41/80</span></div>
         <div class="woncenter">${victoryLaurel()}<div class="medal">♛</div><h4>RUN COMPLETE · ROOM 51 OF 51 · ${BOSS_NAMES[6].toUpperCase()} DEFEATED</h4>
-          <div class="score">7,480<span class="gradeseal">A</span></div><p style="font-size:19px">GRADE <b>A</b> · seeds planted 96 · blooms opened 88 · cards played 141</p></div>
+          <div class="score">7,490<span class="gradeseal">A</span></div><p style="font-size:19px">GRADE <b>A</b> · seeds 96 · blooms 88 · 8 still growing</p></div>
         <div class="wonboss">${bossDefeated()}<span class="herochip">ROOM 51 · WILTED</span></div>
       </div>
       <div class="cols">
@@ -205,17 +213,17 @@ function renderWon() {
           <div class="row"><span><i>✿</i>Seeds planted</span><b>96</b></div>
           <div class="row"><span><i>❀</i>Blooms opened</span><b>88</b></div>
           <div class="row"><span><i>✦</i>Bloom damage</span><b>612</b></div>
-          <div class="row"><span><i>♥</i>HP remaining</span><b>64/80</b></div>
-          <div class="row"><span><i>✦</i>Drafts 1 of 3 · foretold draws</span><b>50 · ${foretoldCount(51)}</b></div></div>
+          <div class="row"><span><i>♥</i>HP remaining</span><b>41/80</b></div>
+          <div class="row"><span><i>✦</i>Drafts 1 of 3 · final deck (18 pruned)</span><b>50 · 44</b></div></div>
         <div class="col"><h4>SCORE, WORKED IN THE OPEN</h4>
           <div class="row"><span><i>❖</i>Rooms 51 × 80</span><b>4,080</b></div>
           <div class="row"><span><i>❀</i>Blooms 88 × 25</span><b>2,200</b></div>
           <div class="row"><span><i>♛</i>Boss defeated</span><b>800</b></div>
-          <div class="row"><span><i>♥</i>HP bonus 64 × 6.25</span><b>400</b></div>
-          <div class="row totalrow"><span>Total</span><b>7,480</b></div></div>
+          <div class="row"><span><i>♥</i>HP bonus 41 × 10</span><b>410</b></div>
+          <div class="row totalrow"><span>Total</span><b>7,490</b></div></div>
       </div>${runDepthStrip()}${mvpStrip()}</div>${footer()}`;
 }
 if (shot === 'map') renderMap();
 else if (shot === 'menu') renderMenu();
-else if (shot === 'won') { state.room = 51; renderWon(); }
+else if (shot === 'won') { state.room = 51; state.hp = 41; state.gold = 312; state.deck = 44; renderWon(); }
 else renderCombat();

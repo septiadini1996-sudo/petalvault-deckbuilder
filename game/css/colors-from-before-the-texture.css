@@ -1,16 +1,5 @@
-/* Colours from before the texture: when the painted grain was removed,
-   it took the warm colour layer with it — panels went pale, cards lost
-   their honey edge, the menu title turned cold. This layer puts back
-   exactly those colours and nothing else: no grain, no weave, no
-   speckle, no varnish. Eight restorations, smooth gradients only:
-   1 panels warm cream again, honey at the foot, gold inner ring
-   2 cards honey-edged, art windows ringed in pale gold
-   3 keeper cards lit from above with a soft gold wash
-   4 the menu title back to warm violet over a gold shadow
-   5 the garden ground and moon back to their warm night tones
-   6 the END TURN button back to lit gold
-   7 chips, nodes and piles back to their deeper shadows
-   8 the ledger and codex share the same warm paper as every panel */
+/* Warm colours restored after texture removal: honey panels and
+   cards, warm violet title, lit gold button, smooth gradients. */
 
 /* 1 — panels, seed note and plan banner: warm cream, honey foot */
 .panel,.seednote,.plan,.ledger,.codex{

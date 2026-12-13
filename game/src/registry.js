@@ -186,4 +186,5 @@ import './art/figures-that-feel-alive.js';
 import './plan/lethal-line-you-can-read.js';
 import './reward/draft-one-of-three-you-can-read.js';
 import './forecast/foretold-draws-you-can-plan.js';
-export const SYSTEM_COUNT = 194;
+import './plan/season-wheel-turns-every-room.js';
+export const SYSTEM_COUNT = 195;

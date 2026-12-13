@@ -1,15 +1,5 @@
-/* Clean surfaces you can read: the painted texture is gone, all of it.
-   No impasto overlay, no canvas weave, no paper grain, no varnish.
-   Eight removals, one clean layer standing where four texture
-   layers used to stack:
-   1 the global grain overlay over the whole frame is deleted
-   2 panels are plain cream paper again, numbers on calm ground
-   3 cards are bright clean faces, art windows plainly framed
-   4 figures carry no saturation grit, only a soft ground shadow
-   5 the night garden loses its brush bands, hills and moon plain
-   6 the boss looms by size and shadow, not by painted darkness
-   7 the menu title is solid violet with a thin gold edge
-   8 the ledger is clean paper, arithmetic sharp, laurel large */
+/* Clean surfaces: no grain, weave or varnish; plain cream panels,
+   bright cards, solid violet title, sharp ledger arithmetic. */
 
 /* Stage furniture the texture files used to carry, kept clean */
 .backdrop{position:absolute;inset:0;width:1024px;height:640px;

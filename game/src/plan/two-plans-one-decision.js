@@ -1,8 +1,9 @@
-// Two plans, one decision: the banner prints both honest futures.
-// Plan A is the best damage the energy in hand can actually pay for
-// (every subset of the hand is priced), Plan B is planting the whole
-// hand at the seed value printed on each card (6 + 4 per energy cost).
-// No number here is typed by hand; all of it is summed from the state.
+// Two plans, one decision, never sharing a number: Plan A prices
+// every subset the energy can pay for; the cards it leaves
+// unplayed are exactly the seeds that grow. Plan B plants all.
+import { bloomRoom, bloomValue, seasonGift, seasonOfRoom }
+  from './season-wheel-turns-every-room.js';
+
 export function seedValue(card) {
   return 6 + card.cost * 4;
 }
@@ -31,16 +32,24 @@ export function bestStrike(state) {
 export function twoPlans(state) {
   const strike = bestStrike(state);
   const bloom = state.blooms.reduce((s, b) => s + b.value, 0);
-  const planted = state.hand.length;
-  const nextBloom = state.hand.reduce((s, c) => s + seedValue(c), 0);
+  const remaining = state.hand.filter(c => !strike.cards.includes(c.name));
+  const growRoom = bloomRoom(state.room);
+  const growSeason = seasonOfRoom(growRoom);
+  const planted = remaining.length;
+  const nextBloom = remaining.reduce((s, c) => s + bloomValue(seedValue(c)), 0);
+  const planB = state.hand.reduce((s, c) => s + bloomValue(seedValue(c)), 0);
   const foeHp = state.foes.reduce((s, f) => s + f.hp, 0);
   const total = strike.dmg + bloom;
   return {
     hit: strike.dmg, bloom, total, planted, nextBloom, foeHp,
+    remaining, growRoom, growSeason,
+    growGift: seasonGift(growRoom, planted),
+    planB, planBGift: seasonGift(growRoom, state.hand.length),
     strikeCards: strike.cards, strikeCost: strike.cost,
     short: Math.max(0, foeHp - total),
     html: `PLAN A HIT <span class="hit">${strike.dmg}</span> + BLOOM ` +
       `<span class="bloomword">${bloom}</span> = <span class="hit">${total}</span>` +
-      ` · PLAN B PLANT ${planted} &rarr; NEXT <span class="bloomword">+${nextBloom}</span>`
+      ` · PLAN B PLANT ALL ${state.hand.length} &rarr; BLOOM RM ${growRoom} ` +
+      `<span class="bloomword">+${planB}</span> ${growSeason.glyph} ${growSeason.name}`
   };
 }
