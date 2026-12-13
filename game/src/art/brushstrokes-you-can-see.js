@@ -2,18 +2,22 @@
 // turbulence displacement breaks the vector edge, dry-brush speckle sits
 // on cloth and fur, and short directional strokes follow each form, so
 // the keeper and foes read as painted, not flat storybook shapes.
+// Deepened pass: coarser displacement, denser speckle and stronger
+// light/shadow strokes, so the paint sits thicker on every figure.
 
 export function brushDefs(id) {
   return `<filter id="rough-${id}" x="-8%" y="-8%" width="116%" height="116%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.055" numOctaves="3" seed="7" result="n"/>
-      <feDisplacementMap in="SourceGraphic" in2="n" scale="7.5"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="4" seed="7" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="9.5"/>
     </filter>
-    <pattern id="speck-${id}" width="26" height="22" patternUnits="userSpaceOnUse">
-      <circle cx="4" cy="5" r="1.5" fill="rgba(255,246,220,.34)"/>
-      <circle cx="15" cy="11" r="1.1" fill="rgba(0,0,0,.30)"/>
-      <circle cx="22" cy="4" r="1.3" fill="rgba(255,220,160,.26)"/>
-      <path d="M2 18 q6-3 11 0" stroke="rgba(255,255,255,.20)" stroke-width="1.6" fill="none"/>
-      <path d="M14 20 q5-2 9 1" stroke="rgba(0,0,0,.24)" stroke-width="1.5" fill="none"/>
+    <pattern id="speck-${id}" width="22" height="19" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="5" r="1.7" fill="rgba(255,246,220,.44)"/>
+      <circle cx="13" cy="10" r="1.3" fill="rgba(0,0,0,.40)"/>
+      <circle cx="19" cy="4" r="1.5" fill="rgba(255,220,160,.36)"/>
+      <circle cx="8" cy="15" r="1.1" fill="rgba(255,236,190,.34)"/>
+      <path d="M2 16 q6-3 11 0" stroke="rgba(255,255,255,.30)" stroke-width="2" fill="none"/>
+      <path d="M12 18 q5-2 9 1" stroke="rgba(0,0,0,.34)" stroke-width="1.9" fill="none"/>
+      <path d="M3 9 q5-2 9 0" stroke="rgba(255,226,170,.28)" stroke-width="1.7" fill="none"/>
     </pattern>`;
 }
 
@@ -25,8 +29,8 @@ export function keeperBrushwork() {
     [96, 200, 34], [58, 128, 20], [92, 126, 20], [60, 108, 16]
   ];
   for (const [x, y, w] of rows) {
-    strokes.push(`<path d="M${x} ${y} q${w / 2} ${-5} ${w} 1" stroke="rgba(190,255,225,.30)" stroke-width="3.4" fill="none" stroke-linecap="round"/>`);
-    strokes.push(`<path d="M${x + 3} ${y + 6} q${w / 2} ${-4} ${w - 6} 1" stroke="rgba(4,40,28,.34)" stroke-width="3" fill="none" stroke-linecap="round"/>`);
+    strokes.push(`<path d="M${x} ${y} q${w / 2} ${-5} ${w} 1" stroke="rgba(190,255,225,.42)" stroke-width="4" fill="none" stroke-linecap="round"/>`);
+    strokes.push(`<path d="M${x + 3} ${y + 6} q${w / 2} ${-4} ${w - 6} 1" stroke="rgba(4,40,28,.46)" stroke-width="3.6" fill="none" stroke-linecap="round"/>`);
   }
   return `<g filter="url(#rough-keeper)">${strokes.join('')}
     <path d="M40 214 C48 162 54 122 63 99 L76 92 C70 132 66 176 66 220 C56 220 46 218 40 214Z" fill="rgba(255,236,190,.20)"/>
@@ -42,7 +46,7 @@ export function keeperBrushwork() {
     <path d="M70 96 q13 6 26 0" stroke="#ff9e8a" stroke-width="2.4" fill="none"/>
     <path d="M46 118 q18-8 34-2 M44 142 q20-8 38-2 M46 196 q22-7 42-1 M92 116 q16-5 28 2 M94 166 q15-5 27 1" stroke="rgba(255,240,200,.42)" stroke-width="5" fill="none" stroke-linecap="round"/>
     <path d="M48 130 q18-7 34-1 M50 184 q20-6 38 0 M96 140 q14-4 25 2" stroke="rgba(6,44,30,.4)" stroke-width="4.4" fill="none" stroke-linecap="round"/>
-    <rect x="34" y="88" width="102" height="134" fill="url(#speck-keeper)" opacity=".7" clip-path="url(#clip-keeper)"/>
+    <rect x="34" y="88" width="102" height="134" fill="url(#speck-keeper)" opacity=".88" clip-path="url(#clip-keeper)"/>
   </g>`;
 }
 
@@ -68,7 +72,7 @@ export function foeBrushwork(wolf) {
   return `<g filter="url(#rough-foe)">${strokes.join('')}${detail}
     <path d="M38 104 q24-9 46-3 M40 132 q26-8 50-2 M92 98 q20-6 36 1 M94 150 q18-5 32 1" stroke="rgba(255,236,200,.36)" stroke-width="5" fill="none" stroke-linecap="round"/>
     <path d="M42 118 q24-8 46-2 M96 124 q18-5 32 1" stroke="rgba(8,4,18,.44)" stroke-width="4.4" fill="none" stroke-linecap="round"/>
-    <rect x="24" y="58" width="118" height="112" fill="url(#speck-foe)" opacity=".65" clip-path="url(#clip-foe)"/>
+    <rect x="24" y="58" width="118" height="112" fill="url(#speck-foe)" opacity=".84" clip-path="url(#clip-foe)"/>
   </g>`;
 }
 
@@ -76,6 +80,6 @@ export function portraitBrushwork() {
   return `<g filter="url(#rough-portrait)">
     <path d="M30 104 q30-16 60 0 M36 92 q24-12 48 0" stroke="rgba(255,240,210,.34)" stroke-width="3.4" fill="none" stroke-linecap="round"/>
     <path d="M40 40 q-4 26 2 44 M80 40 q4 26-2 44" stroke="rgba(255,205,150,.4)" stroke-width="2.6" fill="none"/>
-    <rect x="20" y="66" width="80" height="52" fill="url(#speck-portrait)" opacity=".5" clip-path="url(#clip-portrait)"/>
+    <rect x="20" y="66" width="80" height="52" fill="url(#speck-portrait)" opacity=".68" clip-path="url(#clip-portrait)"/>
   </g>`;
 }
