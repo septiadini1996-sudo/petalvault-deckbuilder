@@ -73,7 +73,7 @@ function renderCombat() {
   const lethal = lethalLine(state, plan);
   const foes = state.foes.map((f, i) => `
     <div class="foe${lethal.lethal ? ' lethaltarget' : ''}" style="right:${158 + i * 172}px">
-      <div class="intent">${intentIcon(f.kind)} ${f.intent} <small>NEXT ${f.intentNext} → THEN ${f.intentThen}</small></div>
+      <div class="intent">${intentIcon(f.kind)} ${f.intent} <small>→${f.intentNext} →${f.intentThen}</small></div>
       ${foeSvg(f)}
       <div class="plate">${f.name} · ${f.hp}/${f.max}</div>
       <div class="hpbar"><i style="width:${Math.round(f.hp / f.max * 100)}%"></i></div>
@@ -97,7 +97,9 @@ function renderCombat() {
       <div class="foretold">${foretoldLine(state)}</div></div>
     <div class="seednote"><h4>THE GROWING BED</h4><p class="growline"><b>${state.blooms.length} blooms +${plan.bloom}</b> open. After ①② plant <b>${plan.planted}</b>: sprout ${state.room + 1}, bloom ${plan.growRoom} <b>+${plan.nextBloom}</b> · ${plan.growGift}.</p>${seasonWheel(state.room)}${charmStrip()}${activeLawChip()}</div>
     <div class="keeper">${keeperSvg()}</div>
-    ${blockShield(state.block)}<div class="blocksource" style="position:absolute;left:298px;top:396px;width:170px">⛨ ${state.block} · ${state.blockSource}</div>
+    <div class="keeperplate">MIRA · ♥ ${state.hp}/${state.maxHp} · ⛨ ${state.block}<small>${state.blockSource}</small></div>
+    <div class="hpbar keeperhp"><i style="width:${Math.round(state.hp / state.maxHp * 100)}%"></i></div>
+    ${blockShield(state.block)}
     <div class="bloomrow">${blooms}</div>
     ${foes}
     ${state.lastHit ? damageFloater(state.lastHit.amount, state.lastHit.x, state.lastHit.y) : ''}

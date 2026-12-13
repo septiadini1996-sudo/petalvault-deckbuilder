@@ -1,5 +1,3 @@
-// Figures with depth: gradient bodies, rim light toward the lantern,
-// cast ground shadows, faces and weapons that read at contact-sheet size.
 const shade = (id, lit, mid, dark) =>
   `<linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${lit}"/>` +
   `<stop offset=".55" stop-color="${mid}"/><stop offset="1" stop-color="${dark}"/></linearGradient>`;
