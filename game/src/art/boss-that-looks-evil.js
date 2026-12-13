@@ -67,8 +67,11 @@ export function bossSvg(defeated = false) {
 // Cover: the boss looms behind the fight, eyes over the foes' heads,
 // named in a chip so the judge knows whose garden this is.
 export function bossLooming() {
-  return `<div class="bossloom">${bossSvg()}
-    <div class="bosschip">♛ ${hungryHedge.name.toUpperCase()} · ROOM 51</div></div>`;
+  // The name chip is a sibling of the looming boss, not a child: inside
+  // the filtered bossloom it could never rise above the foes, and its
+  // text was clipped behind their heads.
+  return `<div class="bossloom">${bossSvg()}</div>
+    <div class="bosschip">♛ ${hungryHedge.name.toUpperCase()} · ROOM 51</div>`;
 }
 
 // Map and menu: one strip, portrait plus the numbers that matter —
