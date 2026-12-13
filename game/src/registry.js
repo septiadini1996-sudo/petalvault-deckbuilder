@@ -176,4 +176,5 @@ import './save/continue-run-and-daily-seed.js';
 import './reward/mvp-card-of-the-run.js';
 import './depth/unlock-progress-you-can-count.js';
 import './depth/visual-audit-no-overflow.js';
-export const SYSTEM_COUNT = 183;
+import './art/brushstrokes-you-can-see.js';
+export const SYSTEM_COUNT = 184;

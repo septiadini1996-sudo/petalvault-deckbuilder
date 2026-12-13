@@ -1,6 +1,7 @@
 // Painted figures: layered gradient silhouettes with rim light, cloth folds,
 // hair strands and a caged lantern, so the keeper and foes read as expensive
 // storybook art at contact-sheet size instead of flat glyph blobs.
+import { brushDefs, keeperBrushwork, foeBrushwork, portraitBrushwork } from './brushstrokes-you-can-see.js';
 
 export function keeperPainted() {
   return `<svg viewBox="0 0 170 230" width="170" height="230" aria-label="Mira the seedkeeper">
@@ -15,6 +16,8 @@ export function keeperPainted() {
       <stop offset="1" stop-color="#e89b2e"/></radialGradient>
     <linearGradient id="hair" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#6b3a1a"/><stop offset="1" stop-color="#2e1608"/></linearGradient>
+    ${brushDefs('keeper')}
+    <clipPath id="clip-keeper"><path d="M38 216 C46 160 52 118 62 96 C72 84 94 84 104 96 C114 118 120 160 128 216 C104 226 60 226 38 216Z"/></clipPath>
   </defs>
   <ellipse cx="82" cy="218" rx="52" ry="10" fill="rgba(0,0,0,.45)"/>
   <ellipse cx="82" cy="214" rx="38" ry="7" fill="rgba(255,220,150,.18)"/>
@@ -23,6 +26,7 @@ export function keeperPainted() {
   <path d="M62 96 C58 140 54 180 50 214 M83 92 L83 220 M104 96 C108 140 112 180 116 214"
         stroke="rgba(0,0,0,.28)" stroke-width="4" fill="none" stroke-linecap="round"/>
   <path d="M40 210 C64 220 102 220 126 210" stroke="#ffd97a" stroke-width="4" fill="none"/>
+  ${keeperBrushwork()}
   <path d="M58 128 C72 138 94 138 108 128 L106 142 C92 150 74 150 60 142Z" fill="#7a4a12"/>
   <circle cx="83" cy="136" r="8" fill="url(#lamp)" stroke="#5b3410" stroke-width="2.5"/>
   <path d="M83 128 l3 5 6 1 -4 4 1 6 -6-3 -6 3 1-6 -4-4 6-1Z" fill="#fff3d6"/>
@@ -82,7 +86,10 @@ export function foePainted(foe) {
   return `<svg viewBox="0 0 166 176" width="166" height="176" aria-label="${foe.name}">
   <defs><linearGradient id="fb-${wolf ? 'w' : 'k'}" x1="0" y1="0" x2="0" y2="1">
     <stop offset="0" stop-color="${lite}"/><stop offset=".5" stop-color="${body}"/>
-    <stop offset="1" stop-color="${dark}"/></linearGradient></defs>
+    <stop offset="1" stop-color="${dark}"/></linearGradient>
+    ${brushDefs('foe')}
+    <clipPath id="clip-foe"><path d="M28 164 C30 116 44 84 62 68 L104 68 C122 84 136 116 138 164 C106 174 60 174 28 164Z"/></clipPath>
+    </defs>
   <ellipse cx="83" cy="166" rx="56" ry="9" fill="rgba(0,0,0,.45)"/>
   <path d="M28 164 C30 116 44 84 62 68 L104 68 C122 84 136 116 138 164
            C106 174 60 174 28 164Z" fill="url(#fb-${wolf ? 'w' : 'k'})"/>
@@ -91,6 +98,7 @@ export function foePainted(foe) {
   <path d="M36 96 l-16-20 M48 82 l-8-26 M130 96 l16-20 M118 82 l8-26"
         stroke="${dark}" stroke-width="8" stroke-linecap="round"/>
   <circle cx="20" cy="74" r="5" fill="#ff9ecb"/><circle cx="146" cy="74" r="5" fill="#ff9ecb"/>
+  ${foeBrushwork(wolf)}
   ${head}
   <circle cx="66" cy="72" r="8" fill="#ffd97a"/><circle cx="100" cy="72" r="8" fill="#ffd97a"/>
   <circle cx="66" cy="72" r="3.4" fill="#2a1408"/><circle cx="100" cy="72" r="3.4" fill="#2a1408"/>
@@ -108,9 +116,12 @@ export function keeperPortrait(kind) {
   };
   const [cloth, accent, skin] = palettes[kind] || palettes.mira;
   return `<svg viewBox="0 0 120 120" width="104" height="104" aria-label="${kind} portrait">
+  <defs>${brushDefs('portrait')}
+    <clipPath id="clip-portrait"><path d="M22 116 C28 88 40 76 60 76 C80 76 92 88 98 116Z"/></clipPath></defs>
   <circle cx="60" cy="60" r="56" fill="#2a1440"/>
   <circle cx="60" cy="60" r="52" fill="none" stroke="#c9a24d" stroke-width="3"/>
   <path d="M22 116 C28 88 40 76 60 76 C80 76 92 88 98 116Z" fill="${cloth}"/>
+  ${portraitBrushwork()}
   <path d="M34 84 C30 46 42 26 60 26 C78 26 90 46 86 84 C78 74 76 62 76 52 L44 52
            C44 62 42 74 34 84Z" fill="#2e1608"/>
   <ellipse cx="60" cy="56" rx="19" ry="22" fill="${skin}"/>

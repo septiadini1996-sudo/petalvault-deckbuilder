@@ -39,7 +39,7 @@ function freshState() {
       { name: 'Bramble Wolf', hp: 38, max: 54, intent: 12, intentNext: 16, intentThen: 9, kind: 'attack', hue: '#3a5b2a', glyph: '♞' },
       { name: 'Thorn Knight', hp: 46, max: 62, intent: 9, intentNext: 9, intentThen: 18, kind: 'attack', hue: '#5b2a6e', glyph: '♜' }
     ],
-    lastHit: { amount: 14, x: 806, y: 182 }
+    lastHit: { amount: 14, x: 782, y: 196 }
   };
 }
 let state = freshState();
@@ -62,7 +62,7 @@ function renderCombat() {
   const plan = planLine(state);
   const fc = intentForecast(state);
   const foes = state.foes.map((f, i) => `
-    <div class="foe" style="right:${168 + i * 172}px">
+    <div class="foe" style="right:${170 + i * 176}px">
       <div class="intent">${intentIcon(f.kind)} ${f.intent} <small>NEXT ${f.intentNext} → THEN ${f.intentThen}</small></div>
       ${foeSvg(f)}
       <div class="plate">${f.name} · ${f.hp}/${f.max}</div>
