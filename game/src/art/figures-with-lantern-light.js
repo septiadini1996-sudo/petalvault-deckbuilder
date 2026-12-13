@@ -4,6 +4,7 @@
 import { keeperDetails, foeDetails, portraitDetails } from './figure-details-you-can-read.js';
 import { keeperLuxury, foeLuxury, portraitLuxury } from './figures-with-jewels-and-velvet.js';
 import { foeMenace } from './boss-that-looks-evil.js';
+import { keeperAlive, foeAlive, portraitAlive } from './figures-that-feel-alive.js';
 
 export function keeperFigure() {
   return `<svg viewBox="0 0 170 230" width="170" height="230" aria-label="Mira the seedkeeper">
@@ -64,6 +65,7 @@ export function keeperFigure() {
   <path d="M104 96 C114 130 120 175 124 210" stroke="rgba(255,230,170,.55)"
         stroke-width="4" fill="none" stroke-linecap="round"/>
   ${keeperLuxury()}
+  ${keeperAlive()}
   </svg>`;
 }
 
@@ -106,6 +108,7 @@ export function foeFigure(foe) {
         stroke-width="4" fill="none" stroke-linecap="round"/>
   ${foeLuxury(wolf)}
   ${foeMenace(wolf)}
+  ${foeAlive(wolf)}
   </svg>`;
 }
 
@@ -132,5 +135,6 @@ export function keeperPortrait(kind) {
   <circle cx="60" cy="20" r="6" fill="#ffd97a" stroke="#8a5a12" stroke-width="2"/>
   <circle cx="60" cy="92" r="7" fill="#ffd97a" stroke="#8a5a12" stroke-width="2.5"/>
   ${portraitLuxury()}
+  ${portraitAlive(kind)}
   </svg>`;
 }

@@ -182,4 +182,5 @@ import './plan/two-plans-one-decision.js';
 import './forecast/intent-consequence-in-hp.js';
 import './art/figures-with-jewels-and-velvet.js';
 import './art/boss-that-looks-evil.js';
-export const SYSTEM_COUNT = 189;
+import './art/figures-that-feel-alive.js';
+export const SYSTEM_COUNT = 190;

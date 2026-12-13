@@ -5,6 +5,7 @@
 // It looms behind the cover fight, glares from the map and menu strips,
 // and lies defeated under a stamp in the ledger. Drawn, never pasted.
 import { hungryHedge } from '../bosses/hungry-hedge.js';
+import { bossAlive } from './figures-that-feel-alive.js';
 
 function hedgeBody(defeated) {
   const eye = defeated
@@ -59,6 +60,7 @@ export function bossSvg(defeated = false) {
     <stop offset=".55" stop-color="${defeated ? '#22301f' : '#17351a'}"/>
     <stop offset="1" stop-color="#0c1f10"/></linearGradient></defs>
   ${hedgeBody(defeated).replace('url(#hedge)', `url(#hedge${defeated ? '-dead' : ''})`)}
+  ${defeated ? '' : bossAlive()}
   </svg>`;
 }
 
