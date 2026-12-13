@@ -1,0 +1,33 @@
+/* Lethal banner you can see: one red line above the two plans.
+   The verdict is read first, the arithmetic under it proves it,
+   and the forecast under that prices the choice. Nothing from
+   the old banner is removed — stakes, Plan A, Plan B and the
+   intent forecast all stay, tightened to make room. */
+.plan{top:40px;padding:4px 14px 5px;min-width:740px}
+.lethalbanner{display:inline-block;background:linear-gradient(#e83a2a,#b02020);
+  color:#fff;border:3px solid #ffd97a;border-radius:999px;
+  padding:1px 26px 3px;font-size:25px;font-weight:bold;letter-spacing:.6px;
+  line-height:1.12;white-space:nowrap;
+  box-shadow:0 6px 16px rgba(176,32,32,.55),inset 0 2px 0 rgba(255,255,255,.35)}
+.lethalbanner b{color:#ffe9b0;font-size:27px}
+.lethalbanner.short{background:linear-gradient(#8a5a12,#6b3410)}
+.plan .stakes{margin-top:2px;font-size:11px;letter-spacing:1.7px;line-height:1.15}
+.plan .line{font-size:22px;line-height:1.1}
+.plan .forecast{font-size:14.5px;line-height:1.15}
+.plan .forecast b{font-size:16.5px}
+
+/* Play-order badges on the strike cards that reach the line */
+.playorder{position:absolute;left:29px;top:-13px;width:27px;height:27px;
+  border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff9a7a,#c1271b 68%);
+  color:#fff;font-size:16px;font-weight:bold;display:flex;align-items:center;
+  justify-content:center;border:3px solid #fff3d6;z-index:3;
+  box-shadow:0 3px 7px rgba(0,0,0,.45)}
+
+/* Foes inside the lethal line wear it on their plate and HP bar */
+.foe.lethaltarget .plate{background:#ffe1d6;border-color:#b02020;color:#7a1d1d}
+.foe.lethaltarget .hpbar{border-color:#ffb0a0}
+.foe.lethaltarget .hpbar i{background:linear-gradient(90deg,#c1271b,#ff7a59)}
+
+/* Room reclaimed below the taller banner, frame otherwise intact */
+.bosschip{top:78px}
+.endturn{top:142px}

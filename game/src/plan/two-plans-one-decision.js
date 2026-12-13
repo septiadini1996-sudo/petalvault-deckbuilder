@@ -37,6 +37,7 @@ export function twoPlans(state) {
   const total = strike.dmg + bloom;
   return {
     hit: strike.dmg, bloom, total, planted, nextBloom, foeHp,
+    strikeCards: strike.cards, strikeCost: strike.cost,
     short: Math.max(0, foeHp - total),
     html: `PLAN A HIT <span class="hit">${strike.dmg}</span> + BLOOM ` +
       `<span class="bloomword">${bloom}</span> = <span class="hit">${total}</span>` +

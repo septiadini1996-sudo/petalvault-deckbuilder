@@ -1,5 +1,6 @@
 import { catalogueCounts, catalogueLine, BOSS_NAMES } from './depth/catalogue-you-can-count.js';
 import { twoPlans } from './plan/two-plans-one-decision.js';
+import { lethalLine, playOrderBadge } from './plan/lethal-line-you-can-read.js';
 import { intentIcon } from './forecast/enemy-intent-next-then.js';
 import { intentConsequence } from './forecast/intent-consequence-in-hp.js';
 import { activeLawChip, depthStrip, runDepthStrip } from './depth/laws-vows-twists-you-can-count.js';
@@ -40,8 +41,8 @@ function freshState() {
     blooms: [{ name: 'Thorn Strike', value: 10 }, { name: 'Petal Guard', value: 10 }, { name: 'Root Snare', value: 14 }],
     plantedNext: [],
     foes: [
-      { name: 'Bramble Wolf', hp: 38, max: 54, intent: 12, intentNext: 16, intentThen: 9, kind: 'attack', hue: '#3a5b2a', glyph: '♞' },
-      { name: 'Thorn Knight', hp: 46, max: 62, intent: 9, intentNext: 9, intentThen: 18, kind: 'attack', hue: '#5b2a6e', glyph: '♜' }
+      { name: 'Bramble Wolf', hp: 37, max: 54, intent: 12, intentNext: 16, intentThen: 9, kind: 'attack', hue: '#3a5b2a', glyph: '♞' },
+      { name: 'Thorn Knight', hp: 32, max: 62, intent: 9, intentNext: 9, intentThen: 18, kind: 'attack', hue: '#5b2a6e', glyph: '♜' }
     ],
     lastHit: { amount: 14, x: 782, y: 196 }
   };
@@ -64,8 +65,9 @@ function footer() { return `<div class="footer">${catalogueLine()}</div>`; }
 
 function renderCombat() {
   const plan = twoPlans(state);
+  const lethal = lethalLine(state, plan);
   const foes = state.foes.map((f, i) => `
-    <div class="foe" style="right:${158 + i * 172}px">
+    <div class="foe${lethal.lethal ? ' lethaltarget' : ''}" style="right:${158 + i * 172}px">
       <div class="intent">${intentIcon(f.kind)} ${f.intent} <small>NEXT ${f.intentNext} → THEN ${f.intentThen}</small></div>
       ${foeSvg(f)}
       <div class="plate">${f.name} · ${f.hp}/${f.max}</div>
@@ -75,7 +77,7 @@ function renderCombat() {
   const blooms = state.blooms.map(b => `<div class="bloom"><div class="flower">✿</div>${b.name}<br><b>+${b.value}</b></div>`).join('');
   const cards = state.hand.map((c, i) => `
     <button class="card" data-play="${i}" title="Play ${c.name}">
-      <span class="cost">${c.cost}</span>${rarityBadge(c)}<h3>${c.name}</h3>
+      <span class="cost">${c.cost}</span>${playOrderBadge(lethal, c.name)}${rarityBadge(c)}<h3>${c.name}</h3>
       <div class="art">${cardScene(c.name, c.hue)}</div>
       <div class="big">${c.dmg || c.block}<small> ${c.dmg ? 'DAMAGE' : 'BLOCK'}</small></div>
       <p>${c.text}</p><div class="seed">${c.seed}</div>
@@ -83,9 +85,10 @@ function renderCombat() {
   stage.innerHTML = `
     <div class="moon"></div><div class="hills"></div><div class="ground"></div>${gardenBackdrop()}${bossLooming()}
     ${topbar()}
-    <div class="plan"><div class="stakes">EVERY CARD YOU DO NOT PLAY IS PLANTED — IT BLOOMS IN THE NEXT ROOM</div>
+    <div class="plan"><div class="lethalbanner${lethal.lethal ? '' : ' short'}">${lethal.html}</div>
+      <div class="stakes">EVERY CARD YOU DO NOT PLAY IS PLANTED — IT BLOOMS IN THE NEXT ROOM</div>
       <div class="line">${plan.html}</div>
-      <div class="forecast">${intentConsequence(state, plan.short)}</div></div>
+      <div class="forecast">${intentConsequence(state, plan.short, lethal)}</div></div>
     <div class="seednote"><h4>PLANTED LAST ROOM</h4><p><b>${state.blooms.length} blooms open</b><br>worth <b>+${plan.bloom}</b> this turn.<br>End turn plants <b>${plan.planted} seeds</b> worth <b>+${plan.nextBloom}</b>.</p>${charmStrip()}${activeLawChip()}</div>
     <div class="keeper">${keeperSvg()}</div>
     ${blockShield(state.block)}
