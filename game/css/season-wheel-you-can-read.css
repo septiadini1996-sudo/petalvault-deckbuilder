@@ -28,3 +28,28 @@
 .draftcard p{font-size:11px!important}
 .menuwrap .keepers{margin-top:8px}
 .menuwrap .startbtn{margin-top:10px}
+
+/* Slim cover, tall figures: every banner number kept, in fewer pixels,
+   and the figures own the space the banner gives back. */
+.plan{padding:3px 14px 4px}
+.lethalbanner{font-size:25px;padding:2px 18px;margin-bottom:1px}
+.plan .stakes{font-size:11.5px;letter-spacing:1.1px;margin:1px 0}
+.plan .line{font-size:22px;letter-spacing:-.4px;line-height:1.12}
+.plan .forecast{font-size:15.5px;margin:1px 0}
+.plan .foretold{font-size:13.5px;margin:0}
+.keeper{left:192px;bottom:208px;width:192px;height:262px;
+  filter:drop-shadow(0 16px 12px rgba(0,0,0,.55)) saturate(1.12)}
+.keeper svg{width:192px;height:262px}
+.foe{bottom:226px;width:176px;filter:drop-shadow(0 16px 12px rgba(0,0,0,.6)) saturate(1.1)}
+.foe svg{width:176px;height:188px}
+.bossloom{top:118px;right:118px;opacity:.92;filter:drop-shadow(0 10px 14px rgba(0,0,0,.65))}
+.seednote{width:158px;padding:6px 9px}
+.seednote .growline{font-size:14.5px;line-height:1.3}
+.seednote .growline b{font-size:17px}
+.card{height:184px;padding:8px 9px 26px}
+.card .art{height:42px;margin:2px 0 4px}
+.card p{margin:2px 0}
+.card .seed{font-size:9.5px;letter-spacing:-.4px;padding:2px 4px;white-space:nowrap}
+.foe .intent{top:-36px}
+
+.bosschip{left:43%;z-index:9}
