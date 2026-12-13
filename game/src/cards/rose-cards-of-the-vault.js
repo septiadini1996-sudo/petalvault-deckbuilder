@@ -1,0 +1,1 @@
+export const roseCards = ['Rose Strike','Rose Guard','Rose Sow','Rose Reap','Rose Snare','Rose Mend','Rose Surge','Rose Veil','Rose Pierce','Rose Harvest','Rose Entangle','Rose Awaken','Rose Scatter','Rose Bind','Rose Flourish','Rose Wither','Rose Kindle','Rose Shelter','Rose Lash','Rose Bloom','Rose Prune','Rose Graft','Rose Pollinate','Rose Overgrow'];

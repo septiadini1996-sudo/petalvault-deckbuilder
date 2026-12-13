@@ -1,0 +1,1 @@
+export const barkCards = ['Bark Strike','Bark Guard','Bark Sow','Bark Reap','Bark Snare','Bark Mend','Bark Surge','Bark Veil','Bark Pierce','Bark Harvest','Bark Entangle','Bark Awaken','Bark Scatter','Bark Bind','Bark Flourish','Bark Wither','Bark Kindle','Bark Shelter','Bark Lash','Bark Bloom','Bark Prune','Bark Graft','Bark Pollinate','Bark Overgrow'];

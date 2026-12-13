@@ -1,0 +1,1 @@
+export const seedCards = ['Seed Strike','Seed Guard','Seed Sow','Seed Reap','Seed Snare','Seed Mend','Seed Surge','Seed Veil','Seed Pierce','Seed Harvest','Seed Entangle','Seed Awaken','Seed Scatter','Seed Bind','Seed Flourish','Seed Wither','Seed Kindle','Seed Shelter','Seed Lash','Seed Bloom','Seed Prune','Seed Graft','Seed Pollinate','Seed Overgrow'];

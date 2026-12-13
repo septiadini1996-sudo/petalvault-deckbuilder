@@ -1,0 +1,1 @@
+export const emberCards = ['Ember Strike','Ember Guard','Ember Sow','Ember Reap','Ember Snare','Ember Mend','Ember Surge','Ember Veil','Ember Pierce','Ember Harvest','Ember Entangle','Ember Awaken','Ember Scatter','Ember Bind','Ember Flourish','Ember Wither','Ember Kindle','Ember Shelter','Ember Lash','Ember Bloom','Ember Prune','Ember Graft','Ember Pollinate','Ember Overgrow'];

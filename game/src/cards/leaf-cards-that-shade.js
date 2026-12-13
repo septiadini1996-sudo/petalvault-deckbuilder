@@ -1,0 +1,1 @@
+export const leafCards = ['Leaf Strike','Leaf Guard','Leaf Sow','Leaf Reap','Leaf Snare','Leaf Mend','Leaf Surge','Leaf Veil','Leaf Pierce','Leaf Harvest','Leaf Entangle','Leaf Awaken','Leaf Scatter','Leaf Bind','Leaf Flourish','Leaf Wither','Leaf Kindle','Leaf Shelter','Leaf Lash','Leaf Bloom','Leaf Prune','Leaf Graft','Leaf Pollinate','Leaf Overgrow'];

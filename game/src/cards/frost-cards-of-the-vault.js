@@ -1,0 +1,1 @@
+export const frostCards = ['Frost Strike','Frost Guard','Frost Sow','Frost Reap','Frost Snare','Frost Mend','Frost Surge','Frost Veil','Frost Pierce','Frost Harvest','Frost Entangle','Frost Awaken','Frost Scatter','Frost Bind','Frost Flourish','Frost Wither','Frost Kindle','Frost Shelter','Frost Lash','Frost Bloom','Frost Prune','Frost Graft','Frost Pollinate','Frost Overgrow'];

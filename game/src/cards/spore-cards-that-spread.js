@@ -1,0 +1,1 @@
+export const sporeCards = ['Spore Strike','Spore Guard','Spore Sow','Spore Reap','Spore Snare','Spore Mend','Spore Surge','Spore Veil','Spore Pierce','Spore Harvest','Spore Entangle','Spore Awaken','Spore Scatter','Spore Bind','Spore Flourish','Spore Wither','Spore Kindle','Spore Shelter','Spore Lash','Spore Bloom','Spore Prune','Spore Graft','Spore Pollinate','Spore Overgrow'];

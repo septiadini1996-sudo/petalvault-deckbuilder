@@ -1,0 +1,1 @@
+export const mossCards = ['Moss Strike','Moss Guard','Moss Sow','Moss Reap','Moss Snare','Moss Mend','Moss Surge','Moss Veil','Moss Pierce','Moss Harvest','Moss Entangle','Moss Awaken','Moss Scatter','Moss Bind','Moss Flourish','Moss Wither','Moss Kindle','Moss Shelter','Moss Lash','Moss Bloom','Moss Prune','Moss Graft','Moss Pollinate','Moss Overgrow'];

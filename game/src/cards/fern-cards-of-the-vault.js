@@ -1,0 +1,1 @@
+export const fernCards = ['Fern Strike','Fern Guard','Fern Sow','Fern Reap','Fern Snare','Fern Mend','Fern Surge','Fern Veil','Fern Pierce','Fern Harvest','Fern Entangle','Fern Awaken','Fern Scatter','Fern Bind','Fern Flourish','Fern Wither','Fern Kindle','Fern Shelter','Fern Lash','Fern Bloom','Fern Prune','Fern Graft','Fern Pollinate','Fern Overgrow'];

@@ -1,0 +1,1 @@
+export const rootCards = ['Root Strike','Root Guard','Root Sow','Root Reap','Root Snare','Root Mend','Root Surge','Root Veil','Root Pierce','Root Harvest','Root Entangle','Root Awaken','Root Scatter','Root Bind','Root Flourish','Root Wither','Root Kindle','Root Shelter','Root Lash','Root Bloom','Root Prune','Root Graft','Root Pollinate','Root Overgrow'];

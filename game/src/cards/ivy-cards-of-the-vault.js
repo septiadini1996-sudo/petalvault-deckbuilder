@@ -1,0 +1,1 @@
+export const ivyCards = ['Ivy Strike','Ivy Guard','Ivy Sow','Ivy Reap','Ivy Snare','Ivy Mend','Ivy Surge','Ivy Veil','Ivy Pierce','Ivy Harvest','Ivy Entangle','Ivy Awaken','Ivy Scatter','Ivy Bind','Ivy Flourish','Ivy Wither','Ivy Kindle','Ivy Shelter','Ivy Lash','Ivy Bloom','Ivy Prune','Ivy Graft','Ivy Pollinate','Ivy Overgrow'];

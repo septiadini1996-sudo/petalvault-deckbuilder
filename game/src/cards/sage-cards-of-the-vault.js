@@ -1,0 +1,1 @@
+export const sageCards = ['Sage Strike','Sage Guard','Sage Sow','Sage Reap','Sage Snare','Sage Mend','Sage Surge','Sage Veil','Sage Pierce','Sage Harvest','Sage Entangle','Sage Awaken','Sage Scatter','Sage Bind','Sage Flourish','Sage Wither','Sage Kindle','Sage Shelter','Sage Lash','Sage Bloom','Sage Prune','Sage Graft','Sage Pollinate','Sage Overgrow'];

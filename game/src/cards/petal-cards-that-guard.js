@@ -1,0 +1,1 @@
+export const petalCards = ['Petal Strike','Petal Guard','Petal Sow','Petal Reap','Petal Snare','Petal Mend','Petal Surge','Petal Veil','Petal Pierce','Petal Harvest','Petal Entangle','Petal Awaken','Petal Scatter','Petal Bind','Petal Flourish','Petal Wither','Petal Kindle','Petal Shelter','Petal Lash','Petal Bloom','Petal Prune','Petal Graft','Petal Pollinate','Petal Overgrow'];

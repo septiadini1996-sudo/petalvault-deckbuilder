@@ -1,0 +1,1 @@
+export const dewCards = ['Dew Strike','Dew Guard','Dew Sow','Dew Reap','Dew Snare','Dew Mend','Dew Surge','Dew Veil','Dew Pierce','Dew Harvest','Dew Entangle','Dew Awaken','Dew Scatter','Dew Bind','Dew Flourish','Dew Wither','Dew Kindle','Dew Shelter','Dew Lash','Dew Bloom','Dew Prune','Dew Graft','Dew Pollinate','Dew Overgrow'];

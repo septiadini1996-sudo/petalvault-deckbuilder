@@ -1,0 +1,1 @@
+export const bloomCards = ['Bloom Strike','Bloom Guard','Bloom Sow','Bloom Reap','Bloom Snare','Bloom Mend','Bloom Surge','Bloom Veil','Bloom Pierce','Bloom Harvest','Bloom Entangle','Bloom Awaken','Bloom Scatter','Bloom Bind','Bloom Flourish','Bloom Wither','Bloom Kindle','Bloom Shelter','Bloom Lash','Bloom Bloom','Bloom Prune','Bloom Graft','Bloom Pollinate','Bloom Overgrow'];

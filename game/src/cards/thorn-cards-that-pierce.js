@@ -1,0 +1,1 @@
+export const thornCards = ['Thorn Strike','Thorn Guard','Thorn Sow','Thorn Reap','Thorn Snare','Thorn Mend','Thorn Surge','Thorn Veil','Thorn Pierce','Thorn Harvest','Thorn Entangle','Thorn Awaken','Thorn Scatter','Thorn Bind','Thorn Flourish','Thorn Wither','Thorn Kindle','Thorn Shelter','Thorn Lash','Thorn Bloom','Thorn Prune','Thorn Graft','Thorn Pollinate','Thorn Overgrow'];
