@@ -1,0 +1,59 @@
+/* Depth, plan, figure, panel: the cover gives its room to the figures.
+   Banner and panels slim down, numbers stay big, the second depth
+   shelf (laws, vows, twists) prints in strips, never in tall rows. */
+
+/* Banner: two plans, one decision, tighter than before */
+.topbar{height:36px}
+.plan{top:42px;padding:5px 16px 6px;min-width:720px}
+.plan .stakes{font-size:12.5px;letter-spacing:2px}
+.plan .line{font-size:24px;line-height:1.1}
+.plan .forecast{font-size:15.5px}
+.plan .forecast b{font-size:17px}
+
+/* Left panel slim, law chip inside it */
+.seednote{left:16px;top:148px;width:162px;padding:7px 9px}
+.seednote h4{font-size:12px;letter-spacing:.3px}
+.seednote p{font-size:13.5px;line-height:1.28}
+.lawchip{margin-top:6px;background:#3a2158;color:#ffe9b0;border:2px solid #c9a24d;
+  border-radius:9px;padding:4px 7px;font-size:11.5px;white-space:nowrap}
+.lawchip b{font-size:12.5px;color:#fff}
+.lawchip small{display:block;font-size:10px;color:#ff9ecb;white-space:nowrap}
+
+/* Figures own the frame */
+.keeper{left:196px;bottom:206px;width:178px;height:248px}
+.keeper svg{width:178px;height:248px}
+.foe{bottom:216px;width:164px;height:212px}
+.foe svg{width:164px;height:176px}
+.blockshield{left:344px;bottom:230px}
+.bloomrow{left:404px;bottom:226px;gap:4px}
+.bloom{width:38px}
+.endturn{top:126px}
+
+/* Hand tighter, cards still readable */
+.hand{bottom:34px;gap:10px}
+.card{width:138px;height:176px}
+
+/* Map and codex slim, depth strip in three boxes */
+.mapwrap,.codex{top:56px;height:528px}
+.codex .row{padding:3.5px 0;font-size:16px}
+.codex .row b{font-size:21px}
+.depthstrip{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin-top:8px}
+.depthstrip span{background:#3a2158;color:#ffe9b0;border:2px solid #c9a24d;
+  border-radius:9px;padding:4px 0;text-align:center;font-size:11px;letter-spacing:1px}
+.depthstrip b{display:block;font-size:20px;color:#fff;line-height:1.05}
+.codex .total{margin-top:8px;padding:8px}
+
+/* Menu and ledger slim, depth strips one line */
+.menuwrap{top:50px;padding:20px 32px}
+.menuwrap h1{font-size:58px}
+.keepers{margin:10px 0}
+.keepercard{padding:10px}
+.ledger{top:56px;height:516px;padding:14px 20px}
+.ledger .score{font-size:68px}
+.ledger .cols{margin-top:10px}
+.rundepth{margin-top:9px;background:#3a2158;color:#ffe9b0;border:2px solid #c9a24d;
+  border-radius:10px;padding:6px 10px;font-size:13.5px;white-space:nowrap;
+  position:relative;z-index:2}
+.rundepth b{color:#fff}
+.mvpstrip{margin-top:8px}
+.footer{font-size:14.5px}

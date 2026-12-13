@@ -2,6 +2,7 @@
 // hair strands and a caged lantern, so the keeper and foes read as expensive
 // storybook art at contact-sheet size instead of flat glyph blobs.
 import { brushDefs, keeperBrushwork, foeBrushwork, portraitBrushwork } from './brushstrokes-you-can-see.js';
+import { keeperLuxury, foeLuxury, portraitLuxury } from './figures-with-jewels-and-velvet.js';
 
 export function keeperPainted() {
   return `<svg viewBox="0 0 170 230" width="170" height="230" aria-label="Mira the seedkeeper">
@@ -63,6 +64,7 @@ export function keeperPainted() {
   <circle cx="83" cy="16" r="8" fill="url(#lamp)" stroke="#8a5a12" stroke-width="2"/>
   <path d="M104 96 C114 130 120 175 124 210" stroke="rgba(255,230,170,.55)"
         stroke-width="4" fill="none" stroke-linecap="round"/>
+  ${keeperLuxury()}
   </svg>`;
 }
 
@@ -105,6 +107,7 @@ export function foePainted(foe) {
   <path d="M56 60 l18 6 M110 60 l-18 6" stroke="#120a18" stroke-width="5" stroke-linecap="round"/>
   <path d="M118 84 C128 112 134 140 136 160" stroke="rgba(255,230,170,.45)"
         stroke-width="4" fill="none" stroke-linecap="round"/>
+  ${foeLuxury(wolf)}
   </svg>`;
 }
 
@@ -131,5 +134,6 @@ export function keeperPortrait(kind) {
   <path d="M36 34 C48 16 72 16 84 34 L78 40 C68 29 52 29 42 40Z" fill="${accent}"/>
   <circle cx="60" cy="20" r="6" fill="#ffd97a" stroke="#8a5a12" stroke-width="2"/>
   <circle cx="60" cy="92" r="7" fill="#ffd97a" stroke="#8a5a12" stroke-width="2.5"/>
+  ${portraitLuxury()}
   </svg>`;
 }

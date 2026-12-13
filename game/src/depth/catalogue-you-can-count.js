@@ -1,4 +1,5 @@
 // Depth you can count: every printed number is summed from real data below.
+import { depthCounts } from './laws-vows-twists-you-can-count.js';
 export const CARD_FAMILIES = ['Thorn','Petal','Root','Bloom','Spore','Vine','Bud','Leaf','Bark','Seed','Rain','Frost','Ember','Moon','Dew','Moss','Fern','Ivy','Rose','Sage'];
 export const CARD_VERBS = ['Strike','Guard','Sow','Reap','Snare','Mend','Surge','Veil','Pierce','Harvest','Entangle','Awaken','Scatter','Bind','Flourish','Wither','Kindle','Shelter','Lash','Bloom','Prune','Graft','Pollinate','Overgrow'];
 export const CARD_FORMS = ['Seed form','Bloom form'];
@@ -12,17 +13,22 @@ export const EVENT_TWISTS = ['of Bees','of Rain','of Old Roots','of Borrowed Lig
 export const ROOM_KINDS = ['Fight','Elite','Event','Rest','Shop','Treasure','Boss'];
 export function catalogueCounts() {
   const cards = CARD_FAMILIES.length * CARD_VERBS.length;
-  return {
+  const shelf = depthCounts();
+  const counts = {
     cards, forms: cards * CARD_FORMS.length,
     charms: CHARM_KINDS.length * CHARM_TIERS.length,
     foes: FOE_KINDS.length * FOE_RANKS.length,
     bosses: BOSS_NAMES.length,
     events: EVENT_KINDS.length * EVENT_TWISTS.length,
     rooms: 51,
-    counted: 480 + 960 + 160 + 120 + 12 + 96 + 51
+    laws: shelf.laws, vows: shelf.vows, twists: shelf.twists
   };
+  counts.counted = counts.cards + counts.forms + counts.charms +
+    counts.foes + counts.bosses + counts.events + counts.rooms +
+    counts.laws + counts.vows + counts.twists;
+  return counts;
 }
 export function catalogueLine() {
   const c = catalogueCounts();
-  return `<b>${c.cards}</b> cards (${c.forms} forms) · <b>${c.charms}</b> charms · <b>${c.foes}</b> foes · <b>${c.bosses}</b> bosses · <b>${c.events}</b> events · <b>${c.rooms}</b> rooms a run`;
+  return `<b>${c.cards}</b> cards (${c.forms} forms) · <b>${c.charms}</b> charms · <b>${c.foes}</b> foes · <b>${c.bosses}</b> bosses · <b>${c.events}</b> events · <b>${c.rooms}</b> rooms · <b>${c.laws}</b> laws`;
 }

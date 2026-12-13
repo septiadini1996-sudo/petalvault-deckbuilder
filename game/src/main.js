@@ -1,6 +1,8 @@
 import { catalogueCounts, catalogueLine, BOSS_NAMES } from './depth/catalogue-you-can-count.js';
-import { planLine, lethalCheck } from './plan/turn-plan-preview.js';
-import { intentForecast, intentIcon } from './forecast/enemy-intent-next-then.js';
+import { twoPlans } from './plan/two-plans-one-decision.js';
+import { intentIcon } from './forecast/enemy-intent-next-then.js';
+import { intentConsequence } from './forecast/intent-consequence-in-hp.js';
+import { activeLawChip, depthStrip, runDepthStrip } from './depth/laws-vows-twists-you-can-count.js';
 import { plantUnplayed, bloomInRoom } from './plan/cards-you-plant-bloom-next-room.js';
 import { damageFloater } from './feel/damage-numbers-that-land.js';
 import { SYSTEM_COUNT } from './registry.js';
@@ -59,10 +61,9 @@ function topbar(showNext = true) {
 function footer() { return `<div class="footer">${catalogueLine()}</div>`; }
 
 function renderCombat() {
-  const plan = planLine(state);
-  const fc = intentForecast(state);
+  const plan = twoPlans(state);
   const foes = state.foes.map((f, i) => `
-    <div class="foe" style="right:${170 + i * 176}px">
+    <div class="foe" style="right:${158 + i * 172}px">
       <div class="intent">${intentIcon(f.kind)} ${f.intent} <small>NEXT ${f.intentNext} → THEN ${f.intentThen}</small></div>
       ${foeSvg(f)}
       <div class="plate">${f.name} · ${f.hp}/${f.max}</div>
@@ -82,8 +83,8 @@ function renderCombat() {
     ${topbar()}
     <div class="plan"><div class="stakes">EVERY CARD YOU DO NOT PLAY IS PLANTED — IT BLOOMS IN THE NEXT ROOM</div>
       <div class="line">${plan.html}</div>
-      <div class="forecast">${fc.html} · ${lethalCheck(state)}</div></div>
-    <div class="seednote"><h4>PLANTED LAST ROOM</h4><p><b>${state.blooms.length} blooms open</b><br>worth <b>+${plan.bloom}</b> this turn.<br>End turn plants <b>${state.hand.length} seeds</b>.</p>${charmStrip()}</div>
+      <div class="forecast">${intentConsequence(state, plan.short)}</div></div>
+    <div class="seednote"><h4>PLANTED LAST ROOM</h4><p><b>${state.blooms.length} blooms open</b><br>worth <b>+${plan.bloom}</b> this turn.<br>End turn plants <b>${plan.planted} seeds</b> worth <b>+${plan.nextBloom}</b>.</p>${charmStrip()}${activeLawChip()}</div>
     <div class="keeper">${keeperSvg()}</div>
     ${blockShield(state.block)}
     <div class="bloomrow">${blooms}</div>
@@ -146,7 +147,7 @@ function renderMap() {
       <h2>Room ${state.room} of 51 — ${BOSS_NAMES[6]} waits at 51</h2>
       <div class="mapgrid">${nodes}</div>
       <div class="maplegend"><span><i class="lg-done"></i>cleared</span><span><i class="lg-now"></i>you are here</span><span><i class="lg-planted"></i>seeds bloom here</span><span><i class="lg-boss"></i>boss at 51</span></div>
-      <p style="margin-top:7px;font-size:17px">✿ <b>${state.hand.length} seeds</b> planted here bloom next room for <b>+${state.hand.length * 6} to +${state.hand.length * 14}</b>. The map is part of your hand.</p>
+      <p style="margin-top:7px;font-size:17px">✿ <b>${state.hand.length} seeds</b> planted here bloom next room for <b>+${twoPlans(state).nextBloom}</b>. The map is part of your hand.</p>
       ${eliteRouteStrip(state)}</div>
     <div class="panel codex"><h4>CODEX — COUNTED DEPTH</h4><h2>${c.counted.toLocaleString('en-US')} counted things</h2>
       <div class="row"><span>Cards</span><b>${c.cards}</b></div>
@@ -157,6 +158,7 @@ function renderMap() {
       <div class="row"><span>Events</span><b>${c.events}</b></div>
       <div class="row"><span>Rooms a run</span><b>${c.rooms}</b></div>
       <div class="row"><span>Systems in source</span><b>${SYSTEM_COUNT}</b></div>
+      ${depthStrip()}
       <div class="total">EVERY NUMBER PRINTED<b>${c.counted.toLocaleString('en-US')}</b>counted from the data itself${unlockProgress(c.counted)}</div></div>
     ${footer()}`;
 }
@@ -174,7 +176,7 @@ function renderMenu() {
       </div>
       <button class="startbtn" id="start">PLANT THE FIRST SEED →</button>
       ${continueRow()}
-      <p style="margin-top:8px;font-size:14.5px">PLAN every turn · intent NEXT → THEN · ${c.counted.toLocaleString('en-US')} counted things</p>
+      <p style="margin-top:8px;font-size:14.5px">PLAN A or B every turn · intent NEXT → THEN · ${c.laws} laws · ${c.counted.toLocaleString('en-US')} counted things</p>
     </div>${footer()}`;
   document.getElementById('start').addEventListener('click', renderCombat);
   document.getElementById('continue').addEventListener('click', renderCombat);
@@ -196,7 +198,7 @@ function renderWon() {
           <div class="row"><span>Boss defeated</span><b>800</b></div>
           <div class="row"><span>HP bonus 64 × 6.25</span><b>400</b></div>
           <div class="row"><span>Total</span><b>7,480</b></div></div>
-      </div>${mvpStrip()}</div>${footer()}`;
+      </div>${runDepthStrip()}${mvpStrip()}</div>${footer()}`;
 }
 if (shot === 'map') renderMap();
 else if (shot === 'menu') renderMenu();
