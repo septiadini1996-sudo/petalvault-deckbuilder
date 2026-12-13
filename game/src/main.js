@@ -4,6 +4,8 @@ import { intentForecast, intentIcon } from './forecast/enemy-intent-next-then.js
 import { plantUnplayed, bloomInRoom } from './plan/cards-you-plant-bloom-next-room.js';
 import { damageFloater } from './feel/damage-numbers-that-land.js';
 import { SYSTEM_COUNT } from './registry.js';
+import { keeperPainted, foePainted, keeperPortrait } from './art/painted-figures-with-lantern-light.js';
+import { backdropPainted, cardScene } from './art/vault-garden-backdrop-and-card-scenes.js';
 
 const stage = document.getElementById('stage');
 const params = new URLSearchParams(location.search);
@@ -32,36 +34,8 @@ function freshState() {
 }
 let state = freshState();
 
-function keeperSvg() {
-  return `<svg viewBox="0 0 150 210" width="150" height="210">
-    <ellipse cx="75" cy="198" rx="46" ry="10" fill="rgba(0,0,0,.4)"/>
-    <path d="M40 196 L58 92 Q75 74 92 92 L110 196 Q75 208 40 196Z" fill="#1d7a5c"/>
-    <path d="M58 92 Q75 74 92 92 L98 150 Q75 162 52 150Z" fill="#25a377"/>
-    <circle cx="75" cy="62" r="27" fill="#f2c49b"/>
-    <path d="M46 60 Q50 26 75 24 Q102 26 104 62 Q90 44 75 46 Q58 44 46 60Z" fill="#4a2a14"/>
-    <circle cx="66" cy="62" r="3.4" fill="#2a1408"/><circle cx="84" cy="62" r="3.4" fill="#2a1408"/>
-    <path d="M68 74 Q75 79 82 74" stroke="#8a4a2a" stroke-width="3" fill="none" stroke-linecap="round"/>
-    <path d="M44 40 Q75 8 106 40 L98 48 Q75 28 52 48Z" fill="#b02020"/>
-    <circle cx="75" cy="22" r="9" fill="#ffd97a"/>
-    <path d="M96 104 Q126 96 132 70" stroke="#f2c49b" stroke-width="13" fill="none" stroke-linecap="round"/>
-    <circle cx="134" cy="62" r="15" fill="#ffe9a8"/><circle cx="134" cy="62" r="24" fill="rgba(255,220,140,.35)"/>
-    <path d="M54 108 Q30 122 26 146" stroke="#f2c49b" stroke-width="13" fill="none" stroke-linecap="round"/>
-    <rect x="58" y="126" width="34" height="10" rx="5" fill="#8a5a12"/>
-    <circle cx="75" cy="112" r="8" fill="#ffd97a" stroke="#8a5a12" stroke-width="3"/>
-  </svg>`;
-}
-function foeSvg(foe) {
-  return `<svg viewBox="0 0 150 150" width="150" height="150">
-    <ellipse cx="75" cy="140" rx="48" ry="9" fill="rgba(0,0,0,.4)"/>
-    <path d="M30 138 Q26 70 58 44 Q75 30 92 44 Q124 70 120 138 Q75 150 30 138Z" fill="${foe.hue}"/>
-    <path d="M44 132 Q46 82 68 58 M106 132 Q104 82 82 58" stroke="rgba(255,255,255,.28)" stroke-width="7" fill="none"/>
-    <circle cx="60" cy="72" r="7" fill="#ffd97a"/><circle cx="90" cy="72" r="7" fill="#ffd97a"/>
-    <circle cx="60" cy="72" r="3" fill="#2a1408"/><circle cx="90" cy="72" r="3" fill="#2a1408"/>
-    <path d="M56 102 L66 92 L75 104 L84 92 L94 102" stroke="#fff3d6" stroke-width="5" fill="none" stroke-linejoin="round"/>
-    <path d="M40 48 L24 18 M62 36 L56 8 M92 36 L100 8 M112 48 L128 20" stroke="${foe.hue}" stroke-width="9" stroke-linecap="round"/>
-    <text x="75" y="132" text-anchor="middle" font-size="30" fill="rgba(255,243,214,.85)">${foe.glyph}</text>
-  </svg>`;
-}
+function keeperSvg() { return keeperPainted(); }
+function foeSvg(foe) { return foePainted(foe); }
 function topbar() {
   return `<div class="topbar"><div class="logo">PETALVAULT</div>
     <span class="chip">♥ <b>${state.hp}</b>/${state.maxHp}</span>
@@ -77,7 +51,7 @@ function renderCombat() {
   const plan = planLine(state);
   const fc = intentForecast(state);
   const foes = state.foes.map((f, i) => `
-    <div class="foe" style="right:${70 + i * 185}px">
+    <div class="foe" style="right:${190 + i * 185}px">
       <div class="intent">${intentIcon(f.kind)} ${f.intent} <small>NEXT ${f.intentNext} → THEN ${f.intentThen}</small></div>
       ${foeSvg(f)}
       <div class="plate">${f.name} · ${f.hp}/${f.max}</div>
@@ -87,12 +61,12 @@ function renderCombat() {
   const cards = state.hand.map((c, i) => `
     <button class="card" data-play="${i}" title="Play ${c.name}">
       <span class="cost">${c.cost}</span><h3>${c.name}</h3>
-      <div class="art" style="background:linear-gradient(150deg,${c.hue},#2a1440)">${c.art}</div>
+      <div class="art">${cardScene(c.name, c.hue)}</div>
       <div class="big">${c.dmg || c.block}<small> ${c.dmg ? 'DAMAGE' : 'BLOCK'}</small></div>
       <p>${c.text}</p><div class="seed">${c.seed}</div>
     </button>`).join('');
   stage.innerHTML = `
-    <div class="moon"></div><div class="hills"></div><div class="ground"></div>
+    <div class="moon"></div><div class="hills"></div><div class="ground"></div>${backdropPainted()}
     ${topbar()}
     <div class="plan"><div class="stakes">EVERY CARD YOU DO NOT PLAY IS PLANTED — IT BLOOMS IN THE NEXT ROOM</div>
       <div class="line">${plan.html}</div>
@@ -154,7 +128,7 @@ function renderMap() {
     const planted = i === state.room + 1 ? ' planted' : '';
     return `<div class="node ${cls}${planted}">${g}<small>${i} ${label}</small></div>`;
   }).join('');
-  stage.innerHTML = `<div class="moon"></div><div class="hills"></div><div class="ground"></div>${topbar()}
+  stage.innerHTML = `<div class="moon"></div><div class="hills"></div><div class="ground"></div>${backdropPainted()}${topbar()}
     <div class="panel mapwrap"><h4>THE VAULT GARDEN · 51 ROOMS · SEEDS PLANTED IN ROOM ${state.room} BLOOM IN ROOM ${state.room + 1}</h4>
       <h2>Room ${state.room} of 51 — ${BOSS_NAMES[6]} waits at 51</h2>
       <div class="mapgrid">${nodes}</div>
@@ -173,14 +147,14 @@ function renderMap() {
 }
 function renderMenu() {
   const c = catalogueCounts();
-  stage.innerHTML = `<div class="moon"></div><div class="hills"></div><div class="ground"></div>
+  stage.innerHTML = `<div class="moon"></div><div class="hills"></div><div class="ground"></div>${backdropPainted()}
     <div class="panel menuwrap"><h4>A ROGUELIKE DECKBUILDER · ${c.cards} CARDS · ${c.rooms} ROOMS</h4>
       <h1>PETALVAULT</h1>
       <div class="tag">Every card you do not play is planted — and blooms in the next room.</div>
       <div class="keepers">
-        <div class="keepercard"><div class="face">❀</div><h3>Mira, Seedkeeper</h3><p>Planted cards bloom for +4 more. Starts with Thorn Strike ×3.</p></div>
-        <div class="keepercard"><div class="face">☾</div><h3>Nox, Night Gardener</h3><p>Draw 1 whenever a bloom opens. Starts with Moon Harvest ×3.</p></div>
-        <div class="keepercard"><div class="face">✿</div><h3>Bram, Ember Pruner</h3><p>Burn a planted seed for 12 damage. Starts with Ember Bloom ×3.</p></div>
+        <div class="keepercard"><div class="face">${keeperPortrait('mira')}</div><h3>Mira, Seedkeeper</h3><p>Planted cards bloom for +4 more. Starts with Thorn Strike ×3.</p></div>
+        <div class="keepercard"><div class="face">${keeperPortrait('nox')}</div><h3>Nox, Night Gardener</h3><p>Draw 1 whenever a bloom opens. Starts with Moon Harvest ×3.</p></div>
+        <div class="keepercard"><div class="face">${keeperPortrait('bram')}</div><h3>Bram, Ember Pruner</h3><p>Burn a planted seed for 12 damage. Starts with Ember Bloom ×3.</p></div>
       </div>
       <button class="startbtn" id="start">PLANT THE FIRST SEED →</button>
       <p style="margin-top:12px;font-size:16px">PLAN every turn · intent forecast NEXT → THEN · ${c.counted} counted things in the vault</p>
@@ -188,7 +162,7 @@ function renderMenu() {
   document.getElementById('start').addEventListener('click', renderCombat);
 }
 function renderWon() {
-  stage.innerHTML = `<div class="moon"></div><div class="hills"></div><div class="ground"></div>${topbar()}
+  stage.innerHTML = `<div class="moon"></div><div class="hills"></div><div class="ground"></div>${backdropPainted()}${topbar()}
     <div class="panel ledger"><div class="medal">♛</div><h4>RUN COMPLETE · ROOM 51 OF 51 · ${BOSS_NAMES[6].toUpperCase()} DEFEATED</h4>
       <div class="score">7,480</div><p style="font-size:19px">GRADE <b>A</b> · seeds planted 96 · blooms opened 88 · cards played 141</p>
       <div class="cols">
