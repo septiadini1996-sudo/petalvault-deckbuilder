@@ -19,6 +19,7 @@ import { continueRow } from './save/continue-run-and-daily-seed.js';
 import { mvpStrip } from './reward/mvp-card-of-the-run.js';
 import { unlockProgress } from './depth/unlock-progress-you-can-count.js';
 import { bossLooming, bossStrip, bossDefeated } from './art/boss-that-looks-evil.js';
+import { bloomArch, flowerBed } from './art/victory-garden-celebration.js';
 
 const stage = document.getElementById('stage');
 const params = new URLSearchParams(location.search);
@@ -185,21 +186,26 @@ function renderMenu() {
 }
 function renderWon() {
   stage.innerHTML = `<div class="moon"></div><div class="hills"></div><div class="ground"></div>${gardenBackdrop()}${topbar(false)}
-    <div class="panel ledger">${bossDefeated()}${fallingPetals()}${victoryLaurel()}<div class="medal">♛</div><h4>RUN COMPLETE · ROOM 51 OF 51 · ${BOSS_NAMES[6].toUpperCase()} DEFEATED</h4>
-      <div class="score">7,480<span class="gradeseal">A</span></div><p style="font-size:19px">GRADE <b>A</b> · seeds planted 96 · blooms opened 88 · cards played 141</p>
+    <div class="panel ledger">${bloomArch()}${fallingPetals()}${flowerBed()}
+      <div class="wonhero">
+        <div class="wonkeeper">${keeperSvg()}<span class="herochip">MIRA · ♥ 64/80</span></div>
+        <div class="woncenter">${victoryLaurel()}<div class="medal">♛</div><h4>RUN COMPLETE · ROOM 51 OF 51 · ${BOSS_NAMES[6].toUpperCase()} DEFEATED</h4>
+          <div class="score">7,480<span class="gradeseal">A</span></div><p style="font-size:19px">GRADE <b>A</b> · seeds planted 96 · blooms opened 88 · cards played 141</p></div>
+        <div class="wonboss">${bossDefeated()}<span class="herochip">ROOM 51 · WILTED</span></div>
+      </div>
       <div class="cols">
         <div class="col"><h4>THE GARDEN LEDGER</h4>
-          <div class="row"><span>Rooms cleared</span><b>51/51</b></div>
-          <div class="row"><span>Seeds planted</span><b>96</b></div>
-          <div class="row"><span>Blooms opened</span><b>88</b></div>
-          <div class="row"><span>Bloom damage</span><b>612</b></div>
-          <div class="row"><span>HP remaining</span><b>64/80</b></div></div>
+          <div class="row"><span><i>❖</i>Rooms cleared</span><b>51/51</b></div>
+          <div class="row"><span><i>✿</i>Seeds planted</span><b>96</b></div>
+          <div class="row"><span><i>❀</i>Blooms opened</span><b>88</b></div>
+          <div class="row"><span><i>✦</i>Bloom damage</span><b>612</b></div>
+          <div class="row"><span><i>♥</i>HP remaining</span><b>64/80</b></div></div>
         <div class="col"><h4>SCORE, WORKED IN THE OPEN</h4>
-          <div class="row"><span>Rooms 51 × 80</span><b>4,080</b></div>
-          <div class="row"><span>Blooms 88 × 25</span><b>2,200</b></div>
-          <div class="row"><span>Boss defeated</span><b>800</b></div>
-          <div class="row"><span>HP bonus 64 × 6.25</span><b>400</b></div>
-          <div class="row"><span>Total</span><b>7,480</b></div></div>
+          <div class="row"><span><i>❖</i>Rooms 51 × 80</span><b>4,080</b></div>
+          <div class="row"><span><i>❀</i>Blooms 88 × 25</span><b>2,200</b></div>
+          <div class="row"><span><i>♛</i>Boss defeated</span><b>800</b></div>
+          <div class="row"><span><i>♥</i>HP bonus 64 × 6.25</span><b>400</b></div>
+          <div class="row totalrow"><span>Total</span><b>7,480</b></div></div>
       </div>${runDepthStrip()}${mvpStrip()}</div>${footer()}`;
 }
 if (shot === 'map') renderMap();
