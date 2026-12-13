@@ -21,6 +21,8 @@ import { mvpStrip } from './reward/mvp-card-of-the-run.js';
 import { unlockProgress } from './depth/unlock-progress-you-can-count.js';
 import { bossLooming, bossStrip, bossDefeated } from './art/boss-that-looks-evil.js';
 import { bloomArch, flowerBed } from './art/victory-garden-celebration.js';
+import { draftStrip } from './reward/draft-one-of-three-you-can-read.js';
+import { foretoldLine, foretoldNames, foretoldCount } from './forecast/foretold-draws-you-can-plan.js';
 
 const stage = document.getElementById('stage');
 const params = new URLSearchParams(location.search);
@@ -88,7 +90,8 @@ function renderCombat() {
     <div class="plan"><div class="lethalbanner${lethal.lethal ? '' : ' short'}">${lethal.html}</div>
       <div class="stakes">EVERY CARD YOU DO NOT PLAY IS PLANTED — IT BLOOMS IN THE NEXT ROOM</div>
       <div class="line">${plan.html}</div>
-      <div class="forecast">${intentConsequence(state, plan.short, lethal)}</div></div>
+      <div class="forecast">${intentConsequence(state, plan.short, lethal)}</div>
+      <div class="foretold">${foretoldLine(state)}</div></div>
     <div class="seednote"><h4>PLANTED LAST ROOM</h4><p><b>${state.blooms.length} blooms open</b><br>worth <b>+${plan.bloom}</b> this turn.<br>End turn plants <b>${plan.planted} seeds</b> worth <b>+${plan.nextBloom}</b>.</p>${charmStrip()}${activeLawChip()}</div>
     <div class="keeper">${keeperSvg()}</div>
     ${blockShield(state.block)}
@@ -153,7 +156,7 @@ function renderMap() {
       <div class="mapgrid">${nodes}</div>
       <div class="maplegend"><span><i class="lg-done"></i>cleared</span><span><i class="lg-now"></i>you are here</span><span><i class="lg-planted"></i>seeds bloom here</span><span><i class="lg-boss"></i>boss at 51</span></div>
       <p style="margin-top:7px;font-size:17px">✿ <b>${state.hand.length} seeds</b> planted here bloom next room for <b>+${twoPlans(state).nextBloom}</b>. The map is part of your hand.</p>
-      ${eliteRouteStrip(state)}${bossStrip()}</div>
+      ${eliteRouteStrip(state)}${bossStrip()}${draftStrip(state, foretoldNames())}</div>
     <div class="panel codex"><h4>CODEX — COUNTED DEPTH</h4><h2>${c.counted.toLocaleString('en-US')} counted things</h2>
       <div class="row"><span>Cards</span><b>${c.cards}</b></div>
       <div class="row"><span>Card forms</span><b>${c.forms}</b></div>
@@ -182,7 +185,7 @@ function renderMenu() {
       </div>
       <button class="startbtn" id="start">PLANT THE FIRST SEED →</button>
       ${continueRow()}
-      <p style="margin-top:8px;font-size:14.5px">PLAN A or B every turn · intent NEXT → THEN · ${c.laws} laws · ${c.counted.toLocaleString('en-US')} counted things</p>
+      <p style="margin-top:8px;font-size:14.5px">PLAN A or B every turn · intent NEXT → THEN · draft 1 of 3 · ${c.laws} laws · ${c.counted.toLocaleString('en-US')} counted things</p>
     </div>${footer()}`;
   document.getElementById('start').addEventListener('click', renderCombat);
   document.getElementById('continue').addEventListener('click', renderCombat);
@@ -202,7 +205,8 @@ function renderWon() {
           <div class="row"><span><i>✿</i>Seeds planted</span><b>96</b></div>
           <div class="row"><span><i>❀</i>Blooms opened</span><b>88</b></div>
           <div class="row"><span><i>✦</i>Bloom damage</span><b>612</b></div>
-          <div class="row"><span><i>♥</i>HP remaining</span><b>64/80</b></div></div>
+          <div class="row"><span><i>♥</i>HP remaining</span><b>64/80</b></div>
+          <div class="row"><span><i>✦</i>Drafts 1 of 3 · foretold draws</span><b>50 · ${foretoldCount(51)}</b></div></div>
         <div class="col"><h4>SCORE, WORKED IN THE OPEN</h4>
           <div class="row"><span><i>❖</i>Rooms 51 × 80</span><b>4,080</b></div>
           <div class="row"><span><i>❀</i>Blooms 88 × 25</span><b>2,200</b></div>

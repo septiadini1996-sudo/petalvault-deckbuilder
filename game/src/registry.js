@@ -184,4 +184,6 @@ import './art/figures-with-jewels-and-velvet.js';
 import './art/boss-that-looks-evil.js';
 import './art/figures-that-feel-alive.js';
 import './plan/lethal-line-you-can-read.js';
-export const SYSTEM_COUNT = 192;
+import './reward/draft-one-of-three-you-can-read.js';
+import './forecast/foretold-draws-you-can-plan.js';
+export const SYSTEM_COUNT = 194;
