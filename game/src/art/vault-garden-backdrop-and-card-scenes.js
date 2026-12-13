@@ -1,8 +1,8 @@
 // Backdrop and card scenes: a vaulted glasshouse arch with hanging vines,
-// fireflies and a flower bed, plus one painted mini-scene per hand card so
+// fireflies and a flower bed, plus one mini-scene per hand card so
 // every card face shows its own little world instead of a lone glyph.
 
-export function backdropPainted() {
+export function gardenBackdrop() {
   const stars = Array.from({ length: 46 }, (_, i) => {
     const x = (i * 173) % 1024, y = (i * 67) % 300;
     return `<circle cx="${x}" cy="${y}" r="${i % 3 === 0 ? 2.2 : 1.2}" fill="#ffeec4" opacity="${.35 + (i % 5) * .12}"/>`;

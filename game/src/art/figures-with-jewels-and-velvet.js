@@ -1,4 +1,4 @@
-// Figures with jewels and velvet: the luxury layer over the painted
+// Figures with jewels and velvet: the luxury layer over the clean
 // silhouettes. Gold circlet gems, a velvet shoulder cape, a brooch at
 // the scarf and lantern rays for the keeper; a jewelled collar and
 // bell for the wolf, crown gems and a cape clasp for the knight —

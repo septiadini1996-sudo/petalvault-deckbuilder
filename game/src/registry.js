@@ -176,7 +176,7 @@ import './save/continue-run-and-daily-seed.js';
 import './reward/mvp-card-of-the-run.js';
 import './depth/unlock-progress-you-can-count.js';
 import './depth/visual-audit-no-overflow.js';
-import './art/brushstrokes-you-can-see.js';
+import './art/figure-details-you-can-read.js';
 import './depth/laws-vows-twists-you-can-count.js';
 import './plan/two-plans-one-decision.js';
 import './forecast/intent-consequence-in-hp.js';

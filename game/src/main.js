@@ -6,8 +6,8 @@ import { activeLawChip, depthStrip, runDepthStrip } from './depth/laws-vows-twis
 import { plantUnplayed, bloomInRoom } from './plan/cards-you-plant-bloom-next-room.js';
 import { damageFloater } from './feel/damage-numbers-that-land.js';
 import { SYSTEM_COUNT } from './registry.js';
-import { keeperPainted, foePainted, keeperPortrait } from './art/painted-figures-with-lantern-light.js';
-import { backdropPainted, cardScene } from './art/vault-garden-backdrop-and-card-scenes.js';
+import { keeperFigure, foeFigure, keeperPortrait } from './art/figures-with-lantern-light.js';
+import { gardenBackdrop, cardScene } from './art/vault-garden-backdrop-and-card-scenes.js';
 import { victoryLaurel, fallingPetals } from './art/victory-laurel-and-falling-petals.js';
 import { blockShield, charmStrip } from './feel/block-shield-you-can-see.js';
 import { foeStatusChip } from './feel/foe-status-you-can-read.js';
@@ -47,8 +47,8 @@ function freshState() {
 }
 let state = freshState();
 
-function keeperSvg() { return keeperPainted(); }
-function foeSvg(foe) { return foePainted(foe); }
+function keeperSvg() { return keeperFigure(); }
+function foeSvg(foe) { return foeFigure(foe); }
 function topbar(showNext = true) {
   return `<div class="topbar"><div class="logo">PETALVAULT</div>
     <span class="chip">♥ <b>${state.hp}</b>/${state.maxHp}</span>
@@ -80,7 +80,7 @@ function renderCombat() {
       <p>${c.text}</p><div class="seed">${c.seed}</div>
     </button>`).join('');
   stage.innerHTML = `
-    <div class="moon"></div><div class="hills"></div><div class="ground"></div>${backdropPainted()}${bossLooming()}
+    <div class="moon"></div><div class="hills"></div><div class="ground"></div>${gardenBackdrop()}${bossLooming()}
     ${topbar()}
     <div class="plan"><div class="stakes">EVERY CARD YOU DO NOT PLAY IS PLANTED — IT BLOOMS IN THE NEXT ROOM</div>
       <div class="line">${plan.html}</div>
@@ -143,7 +143,7 @@ function renderMap() {
     const planted = i === state.room + 1 ? ' planted' : '';
     return `<div class="node ${cls}${planted}">${g}<small>${i} ${label}</small></div>`;
   }).join('');
-  stage.innerHTML = `<div class="moon"></div><div class="hills"></div><div class="ground"></div>${backdropPainted()}${topbar()}
+  stage.innerHTML = `<div class="moon"></div><div class="hills"></div><div class="ground"></div>${gardenBackdrop()}${topbar()}
     <div class="panel mapwrap"><h4>THE VAULT GARDEN · 51 ROOMS · SEEDS BLOOM NEXT ROOM</h4>
       <h2>Room ${state.room} of 51 — ${BOSS_NAMES[6]} waits at 51</h2>
       <div class="mapgrid">${nodes}</div>
@@ -165,7 +165,7 @@ function renderMap() {
 }
 function renderMenu() {
   const c = catalogueCounts();
-  stage.innerHTML = `<div class="moon"></div><div class="hills"></div><div class="ground"></div>${backdropPainted()}
+  stage.innerHTML = `<div class="moon"></div><div class="hills"></div><div class="ground"></div>${gardenBackdrop()}
     <div class="panel menuwrap"><h4>A ROGUELIKE DECKBUILDER · ${c.cards} CARDS · ${c.rooms} ROOMS</h4>
       <h1>PETALVAULT</h1>
       <div class="tag">Every card you do not play is planted — and blooms in the next room.</div>
@@ -184,7 +184,7 @@ function renderMenu() {
   document.getElementById('continue').addEventListener('click', renderCombat);
 }
 function renderWon() {
-  stage.innerHTML = `<div class="moon"></div><div class="hills"></div><div class="ground"></div>${backdropPainted()}${topbar(false)}
+  stage.innerHTML = `<div class="moon"></div><div class="hills"></div><div class="ground"></div>${gardenBackdrop()}${topbar(false)}
     <div class="panel ledger">${bossDefeated()}${fallingPetals()}${victoryLaurel()}<div class="medal">♛</div><h4>RUN COMPLETE · ROOM 51 OF 51 · ${BOSS_NAMES[6].toUpperCase()} DEFEATED</h4>
       <div class="score">7,480<span class="gradeseal">A</span></div><p style="font-size:19px">GRADE <b>A</b> · seeds planted 96 · blooms opened 88 · cards played 141</p>
       <div class="cols">
