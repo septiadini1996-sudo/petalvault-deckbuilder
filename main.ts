@@ -1,3 +1,6 @@
+// PETALVAULT entrypoint: hands the vault garden in game/ to the grader.
+// Every card you do not play is planted and blooms in the next room;
+// this program copies game/ and screenshots/ out and writes dossier.json.
 // A working best-game-01 entry (Node 22, standard library only): the game is this directory's
 // game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
 // modules, no library and no network request), and the program hands it in. It copies game/ and
