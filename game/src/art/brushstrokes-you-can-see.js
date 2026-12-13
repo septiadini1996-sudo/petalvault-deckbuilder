@@ -6,7 +6,7 @@
 export function brushDefs(id) {
   return `<filter id="rough-${id}" x="-8%" y="-8%" width="116%" height="116%">
       <feTurbulence type="fractalNoise" baseFrequency="0.055" numOctaves="3" seed="7" result="n"/>
-      <feDisplacementMap in="SourceGraphic" in2="n" scale="5"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="7.5"/>
     </filter>
     <pattern id="speck-${id}" width="26" height="22" patternUnits="userSpaceOnUse">
       <circle cx="4" cy="5" r="1.5" fill="rgba(255,246,220,.34)"/>
@@ -40,7 +40,9 @@ export function keeperBrushwork() {
     <path d="M52 66 q-4 30 4 52 M114 66 q4 30-4 52 M60 44 q-3 34 3 62 M106 44 q3 34-3 62" stroke="rgba(255,205,150,.38)" stroke-width="2.6" fill="none" stroke-linecap="round"/>
     <path d="M66 88 q17 9 34 0 l-4 13 q-13 6-26 0Z" fill="#b02020"/>
     <path d="M70 96 q13 6 26 0" stroke="#ff9e8a" stroke-width="2.4" fill="none"/>
-    <rect x="34" y="88" width="102" height="134" fill="url(#speck-keeper)" opacity=".55" clip-path="url(#clip-keeper)"/>
+    <path d="M46 118 q18-8 34-2 M44 142 q20-8 38-2 M46 196 q22-7 42-1 M92 116 q16-5 28 2 M94 166 q15-5 27 1" stroke="rgba(255,240,200,.42)" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M48 130 q18-7 34-1 M50 184 q20-6 38 0 M96 140 q14-4 25 2" stroke="rgba(6,44,30,.4)" stroke-width="4.4" fill="none" stroke-linecap="round"/>
+    <rect x="34" y="88" width="102" height="134" fill="url(#speck-keeper)" opacity=".7" clip-path="url(#clip-keeper)"/>
   </g>`;
 }
 
@@ -64,7 +66,9 @@ export function foeBrushwork(wolf) {
        <circle cx="62" cy="129" r="4" fill="#c9a24d"/><circle cx="104" cy="129" r="4" fill="#c9a24d"/>
        <path d="M56 44 q27-14 54 0" stroke="#ffd97a" stroke-width="3.4" fill="none"/>`;
   return `<g filter="url(#rough-foe)">${strokes.join('')}${detail}
-    <rect x="24" y="58" width="118" height="112" fill="url(#speck-foe)" opacity=".5" clip-path="url(#clip-foe)"/>
+    <path d="M38 104 q24-9 46-3 M40 132 q26-8 50-2 M92 98 q20-6 36 1 M94 150 q18-5 32 1" stroke="rgba(255,236,200,.36)" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M42 118 q24-8 46-2 M96 124 q18-5 32 1" stroke="rgba(8,4,18,.44)" stroke-width="4.4" fill="none" stroke-linecap="round"/>
+    <rect x="24" y="58" width="118" height="112" fill="url(#speck-foe)" opacity=".65" clip-path="url(#clip-foe)"/>
   </g>`;
 }
 
