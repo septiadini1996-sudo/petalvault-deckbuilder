@@ -1,0 +1,59 @@
+/* Upgrade layer: foe status, card rarity, next-room chip, elite route,
+   keeper stats, continue row, MVP strip, unlock progress. Additive. */
+.foestatus{position:absolute;top:30px;left:-10px;transform:rotate(-3deg);z-index:7;
+  background:rgba(29,15,49,.88);border:2px solid #ff9ecb;border-radius:999px;
+  padding:2px 10px;color:#ffd9ec;font-size:12.5px;font-weight:bold;
+  letter-spacing:.6px;box-shadow:0 4px 10px rgba(0,0,0,.45)}
+.foe{text-align:center}
+.topbar{gap:8px;padding:0 12px}
+.chip{padding:3px 9px;font-size:14px}
+.codex h2{font-size:27px}
+.codex .row{padding:4px 0;font-size:16px}
+.codex .row b{font-size:21px}
+.codex .total b{font-size:30px}
+.rarity{position:absolute;top:7px;right:9px;font-size:10px;font-weight:bold;
+  letter-spacing:.5px;color:#5b4632;background:rgba(255,253,244,.85);
+  border:1.5px solid var(--gem);border-radius:999px;padding:1px 7px}
+.rarity::first-letter{color:var(--gem)}
+.card{position:relative}
+.chip.nextroom{background:linear-gradient(#7a1d4d,#5b1030);color:#ffd9ec;
+  border-color:#ff9ecb}
+.chip.nextroom b{color:#fff}
+.node{height:40px}
+.routestrip{margin-top:8px;background:#2c5b4a;color:#eafff2;border-radius:10px;
+  padding:6px 12px;font-size:14.5px;text-align:center}
+.routestrip b{color:#ffd97a}
+.keeperstats{margin-top:9px;border-top:2px dashed #d8bd82;padding-top:7px;
+  font-size:13.5px;font-weight:bold;color:#7a1d1d}
+.continuerow{display:flex;gap:12px;justify-content:center;align-items:center;
+  margin-top:12px}
+.continuebtn{background:linear-gradient(#2c7a5b,#1d5c3e);border:3px solid #123d28;
+  border-radius:14px;padding:10px 22px;font-size:17px;font-weight:bold;
+  color:#eafff2;box-shadow:0 5px 0 #123d28;cursor:pointer}
+.dailychip{border:2px solid #8a5a12;border-radius:999px;padding:6px 16px;
+  font-size:14.5px;font-weight:bold;color:#5b4632;background:#fffdf4}
+.mvpstrip{display:flex;gap:14px;justify-content:center;margin-top:14px}
+.mvpcard,.mvpcharms{background:#fffdf4;border:2px solid #c9a24d;border-radius:12px;
+  padding:9px 16px;font-size:15.5px;color:#38200e}
+.mvpcard b,.mvpcharms b{color:#7a1d1d}
+.unlock{margin-top:9px}
+.unlockbar{height:10px;border-radius:999px;background:rgba(255,255,255,.25);
+  border:1.5px solid rgba(255,255,255,.5);overflow:hidden}
+.unlockbar i{display:block;height:100%;background:linear-gradient(90deg,#ffd97a,#ff9ecb)}
+.unlock small{font-size:12.5px;color:#d9ffe8}
+.codex .total{padding:8px 10px}
+.menuwrap{top:46px;padding:14px 34px}
+.menuwrap h1{font-size:46px}
+.menuwrap .tag{margin:3px 0 8px;font-size:19px}
+.modes{margin:0 0 9px}
+.keepers{margin:9px 0}
+.keepercard{padding:10px 12px}
+.keepercard .face svg{height:64px;width:auto}
+.keepercard h3{font-size:20px;margin:2px 0}
+.startbtn{padding:10px 30px;font-size:22px}
+.continuerow{margin-top:10px}
+.ledger .score{font-size:64px}
+.ledger .cols{margin-top:10px}
+.ledger .col .row{padding:3px 0}
+.mvpstrip{margin-top:11px}
+.mvpcard,.mvpcharms{padding:7px 14px;font-size:14.5px}

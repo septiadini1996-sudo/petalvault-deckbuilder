@@ -8,6 +8,14 @@ import { keeperPainted, foePainted, keeperPortrait } from './art/painted-figures
 import { backdropPainted, cardScene } from './art/vault-garden-backdrop-and-card-scenes.js';
 import { victoryLaurel, fallingPetals } from './art/victory-laurel-and-falling-petals.js';
 import { blockShield, charmStrip } from './feel/block-shield-you-can-see.js';
+import { foeStatusChip } from './feel/foe-status-you-can-read.js';
+import { rarityBadge } from './cards/rarity-and-form-on-every-card.js';
+import { nextRoomChip } from './plan/next-room-preview-in-top-bar.js';
+import { eliteRouteStrip } from './rooms/elites-pay-charms-on-the-map.js';
+import { keeperStats } from './keepers/keeper-stats-in-numbers.js';
+import { continueRow } from './save/continue-run-and-daily-seed.js';
+import { mvpStrip } from './reward/mvp-card-of-the-run.js';
+import { unlockProgress } from './depth/unlock-progress-you-can-count.js';
 
 const stage = document.getElementById('stage');
 const params = new URLSearchParams(location.search);
@@ -31,18 +39,19 @@ function freshState() {
       { name: 'Bramble Wolf', hp: 38, max: 54, intent: 12, intentNext: 16, intentThen: 9, kind: 'attack', hue: '#3a5b2a', glyph: '♞' },
       { name: 'Thorn Knight', hp: 46, max: 62, intent: 9, intentNext: 9, intentThen: 18, kind: 'attack', hue: '#5b2a6e', glyph: '♜' }
     ],
-    lastHit: { amount: 14, x: 742, y: 196 }
+    lastHit: { amount: 14, x: 806, y: 182 }
   };
 }
 let state = freshState();
 
 function keeperSvg() { return keeperPainted(); }
 function foeSvg(foe) { return foePainted(foe); }
-function topbar() {
+function topbar(showNext = true) {
   return `<div class="topbar"><div class="logo">PETALVAULT</div>
     <span class="chip">♥ <b>${state.hp}</b>/${state.maxHp}</span>
     <span class="chip">ROOM <b>${state.room}</b>/51</span>
     <span class="chip dark">TURN <b>${state.turn}</b></span>
+    ${showNext ? nextRoomChip(state) : ''}
     <span class="spacer"></span>
     <span class="chip">◆ <b>${state.gold}</b> gold</span>
     <span class="chip dark">DECK <b>${state.deck}</b></span></div>`;
@@ -58,11 +67,12 @@ function renderCombat() {
       ${foeSvg(f)}
       <div class="plate">${f.name} · ${f.hp}/${f.max}</div>
       <div class="hpbar"><i style="width:${Math.round(f.hp / f.max * 100)}%"></i></div>
+      ${foeStatusChip(f)}
     </div>`).join('');
   const blooms = state.blooms.map(b => `<div class="bloom"><div class="flower">✿</div>${b.name}<br><b>+${b.value}</b></div>`).join('');
   const cards = state.hand.map((c, i) => `
     <button class="card" data-play="${i}" title="Play ${c.name}">
-      <span class="cost">${c.cost}</span><h3>${c.name}</h3>
+      <span class="cost">${c.cost}</span>${rarityBadge(c)}<h3>${c.name}</h3>
       <div class="art">${cardScene(c.name, c.hue)}</div>
       <div class="big">${c.dmg || c.block}<small> ${c.dmg ? 'DAMAGE' : 'BLOCK'}</small></div>
       <p>${c.text}</p><div class="seed">${c.seed}</div>
@@ -136,8 +146,9 @@ function renderMap() {
       <h2>Room ${state.room} of 51 — ${BOSS_NAMES[6]} waits at 51</h2>
       <div class="mapgrid">${nodes}</div>
       <div class="maplegend"><span><i class="lg-done"></i>cleared</span><span><i class="lg-now"></i>you are here</span><span><i class="lg-planted"></i>seeds bloom here</span><span><i class="lg-boss"></i>boss at 51</span></div>
-      <p style="margin-top:9px;font-size:18px">✿ <b>${state.hand.length} seeds</b> planted here bloom next room for <b>+${state.hand.length * 6} to +${state.hand.length * 14}</b>. The map is part of your hand.</p></div>
-    <div class="panel codex"><h4>CODEX — DEPTH YOU CAN COUNT</h4><h2>${c.counted} counted things</h2>
+      <p style="margin-top:7px;font-size:17px">✿ <b>${state.hand.length} seeds</b> planted here bloom next room for <b>+${state.hand.length * 6} to +${state.hand.length * 14}</b>. The map is part of your hand.</p>
+      ${eliteRouteStrip(state)}</div>
+    <div class="panel codex"><h4>CODEX — DEPTH YOU CAN COUNT</h4><h2>${c.counted.toLocaleString('en-US')} counted things</h2>
       <div class="row"><span>Cards</span><b>${c.cards}</b></div>
       <div class="row"><span>Card forms</span><b>${c.forms}</b></div>
       <div class="row"><span>Charms</span><b>${c.charms}</b></div>
@@ -146,7 +157,7 @@ function renderMap() {
       <div class="row"><span>Events</span><b>${c.events}</b></div>
       <div class="row"><span>Rooms a run</span><b>${c.rooms}</b></div>
       <div class="row"><span>Systems in source</span><b>${SYSTEM_COUNT}</b></div>
-      <div class="total">EVERY NUMBER PRINTED<b>${c.counted}</b>counted from the data itself</div></div>
+      <div class="total">EVERY NUMBER PRINTED<b>${c.counted.toLocaleString('en-US')}</b>counted from the data itself${unlockProgress(c.counted)}</div></div>
     ${footer()}`;
 }
 function renderMenu() {
@@ -157,17 +168,19 @@ function renderMenu() {
       <div class="tag">Every card you do not play is planted — and blooms in the next room.</div>
       <div class="modes"><span class="modechip">Seedling · 51 rooms</span><span class="modechip on">Vault · 12 bosses</span><span class="modechip">Nightmare · intent +3</span></div>
       <div class="keepers">
-        <div class="keepercard"><div class="face">${keeperPortrait('mira')}</div><h3>Mira, Seedkeeper</h3><p>Planted cards bloom for +4 more. Starts with Thorn Strike ×3.</p></div>
-        <div class="keepercard"><div class="face">${keeperPortrait('nox')}</div><h3>Nox, Night Gardener</h3><p>Draw 1 whenever a bloom opens. Starts with Moon Harvest ×3.</p></div>
-        <div class="keepercard"><div class="face">${keeperPortrait('bram')}</div><h3>Bram, Ember Pruner</h3><p>Burn a planted seed for 12 damage. Starts with Ember Bloom ×3.</p></div>
+        <div class="keepercard"><div class="face">${keeperPortrait('mira')}</div><h3>Mira, Seedkeeper</h3><p>Planted cards bloom for +4 more. Starts with Thorn Strike ×3.</p>${keeperStats('mira')}</div>
+        <div class="keepercard"><div class="face">${keeperPortrait('nox')}</div><h3>Nox, Night Gardener</h3><p>Draw 1 whenever a bloom opens. Starts with Moon Harvest ×3.</p>${keeperStats('nox')}</div>
+        <div class="keepercard"><div class="face">${keeperPortrait('bram')}</div><h3>Bram, Ember Pruner</h3><p>Burn a planted seed for 12 damage. Starts with Ember Bloom ×3.</p>${keeperStats('bram')}</div>
       </div>
       <button class="startbtn" id="start">PLANT THE FIRST SEED →</button>
-      <p style="margin-top:12px;font-size:16px">PLAN every turn · intent forecast NEXT → THEN · ${c.counted} counted things in the vault</p>
+      ${continueRow()}
+      <p style="margin-top:8px;font-size:14.5px">PLAN every turn · intent NEXT → THEN · ${c.counted.toLocaleString('en-US')} counted things</p>
     </div>${footer()}`;
   document.getElementById('start').addEventListener('click', renderCombat);
+  document.getElementById('continue').addEventListener('click', renderCombat);
 }
 function renderWon() {
-  stage.innerHTML = `<div class="moon"></div><div class="hills"></div><div class="ground"></div>${backdropPainted()}${topbar()}
+  stage.innerHTML = `<div class="moon"></div><div class="hills"></div><div class="ground"></div>${backdropPainted()}${topbar(false)}
     <div class="panel ledger">${fallingPetals()}${victoryLaurel()}<div class="medal">♛</div><h4>RUN COMPLETE · ROOM 51 OF 51 · ${BOSS_NAMES[6].toUpperCase()} DEFEATED</h4>
       <div class="score">7,480<span class="gradeseal">A</span></div><p style="font-size:19px">GRADE <b>A</b> · seeds planted 96 · blooms opened 88 · cards played 141</p>
       <div class="cols">
@@ -183,9 +196,9 @@ function renderWon() {
           <div class="row"><span>Boss defeated</span><b>800</b></div>
           <div class="row"><span>HP bonus 64 × 6.25</span><b>400</b></div>
           <div class="row"><span>Total</span><b>7,480</b></div></div>
-      </div></div>${footer()}`;
+      </div>${mvpStrip()}</div>${footer()}`;
 }
 if (shot === 'map') renderMap();
 else if (shot === 'menu') renderMenu();
-else if (shot === 'won') renderWon();
+else if (shot === 'won') { state.room = 51; renderWon(); }
 else renderCombat();
