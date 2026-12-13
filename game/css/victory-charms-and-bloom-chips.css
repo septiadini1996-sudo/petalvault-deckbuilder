@@ -1,0 +1,50 @@
+/* Polish layer: bloom chips uncovered, block shield, charm strip,
+   map legend, menu modes, victory laurel. Additive over earlier sheets. */
+.keeper{left:206px}
+.bloomrow{left:388px;bottom:254px;gap:6px;z-index:5}
+.bloom{width:40px;background:rgba(29,15,49,.72);border:2px solid rgba(255,158,203,.75);
+  border-radius:12px;padding:3px 2px 4px;color:#ffe9b0;line-height:1.15;
+  box-shadow:0 5px 12px rgba(0,0,0,.45)}
+.bloom .flower{font-size:24px;color:#ff9ecb}
+.bloom b{font-size:15px;color:#ffd97a}
+.blockshield{position:absolute;left:318px;bottom:246px;z-index:6;width:64px;height:72px;
+  background:radial-gradient(circle at 50% 26%,#bfe3ff,#3a6ea8 62%,#1d3f66);
+  border:3px solid #fff3d6;border-radius:12px 12px 30px 30px;color:#fff;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  box-shadow:0 8px 16px rgba(0,0,0,.5)}
+.blockshield .shieldface{font-size:17px;line-height:1;color:#ffe9b0}
+.blockshield b{font-size:26px;line-height:1}
+.blockshield small{font-size:10px;letter-spacing:1.5px}
+.charms{margin-top:8px;padding-top:7px;border-top:2px dashed #2c5b4a}
+.charms h4{font-size:13px;letter-spacing:1.5px;color:#7a4a12}
+.charmchips{display:flex;gap:7px;margin:5px 0 4px}
+.charmchip{width:30px;height:30px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#ffd97a,#c9862a);
+  color:#4a2405;font-size:17px;display:flex;align-items:center;justify-content:center;
+  border:2px solid #8a5a12;box-shadow:0 3px 6px rgba(0,0,0,.3)}
+.charms small{font-size:11.5px;color:#5b4632;line-height:1.2;display:block}
+.card p{font-size:11.5px;min-height:30px}
+.footer b{margin-right:5px}
+.maplegend{display:flex;gap:14px;margin-top:9px;font-size:13.5px;color:#5b4632}
+.maplegend i{display:inline-block;width:13px;height:13px;border-radius:4px;
+  margin-right:5px;vertical-align:-1px;border:2px solid rgba(90,50,10,.4)}
+.maplegend .lg-done{background:#2c5b4a}.maplegend .lg-now{background:#b02020}
+.maplegend .lg-planted{background:#3a2158;box-shadow:inset 0 0 0 2px #ff9ecb}
+.maplegend .lg-boss{background:#5b1030}
+.node{height:43px}
+.modes{display:flex;gap:10px;justify-content:center;margin:2px 0 12px}
+.modechip{border:2px solid #8a5a12;border-radius:999px;padding:4px 16px;
+  font-size:15px;font-weight:bold;color:#5b4632;background:#fffdf4}
+.modechip.on{background:linear-gradient(#ffd97a,#e8a93d);color:#4a2405;
+  box-shadow:0 3px 0 #8a5a12}
+.menuwrap{padding:20px 34px}
+.menuwrap h1{font-size:58px}
+.ledger .laurel{width:172px;height:109px;margin:-12px auto -40px;display:block}
+.ledger .medal{font-size:40px;line-height:1;color:#8a5a12}
+.gradeseal{display:inline-block;margin-left:12px;vertical-align:middle;
+  width:52px;height:52px;border-radius:50%;line-height:46px;font-size:30px;
+  font-weight:bold;color:#fff;background:radial-gradient(circle at 35% 30%,#ff9ecb,#b02020 68%);
+  border:3px dashed #fff3d6;box-shadow:0 6px 14px rgba(0,0,0,.4);transform:rotate(-8deg)}
+.petalfall{position:absolute;width:16px;height:10px;border-radius:80% 0 80% 0;
+  background:linear-gradient(135deg,#ffc2dc,#e86aa8);pointer-events:none}
+.ledger{overflow:hidden}

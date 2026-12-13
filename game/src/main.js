@@ -6,17 +6,19 @@ import { damageFloater } from './feel/damage-numbers-that-land.js';
 import { SYSTEM_COUNT } from './registry.js';
 import { keeperPainted, foePainted, keeperPortrait } from './art/painted-figures-with-lantern-light.js';
 import { backdropPainted, cardScene } from './art/vault-garden-backdrop-and-card-scenes.js';
+import { victoryLaurel, fallingPetals } from './art/victory-laurel-and-falling-petals.js';
+import { blockShield, charmStrip } from './feel/block-shield-you-can-see.js';
 
 const stage = document.getElementById('stage');
 const params = new URLSearchParams(location.search);
 const shot = params.get('shot') || '';
 
 const HAND = [
-  { name: 'Thorn Strike', cost: 1, dmg: 14, art: '✦', hue: '#b02020', text: 'Deal 14. If planted, blooms for 10.', seed: 'SEED → +10 NEXT ROOM' },
-  { name: 'Petal Guard', cost: 1, dmg: 0, block: 16, art: '❀', hue: '#d96aa0', text: 'Gain 16 Block. Draw 1 if a bloom is open.', seed: 'SEED → +10 NEXT ROOM' },
-  { name: 'Root Snare', cost: 2, dmg: 18, art: '♣', hue: '#2c5b4a', text: 'Deal 18. Enemy intent −6 next turn.', seed: 'SEED → +14 NEXT ROOM' },
-  { name: 'Moon Harvest', cost: 1, dmg: 9, art: '☾', hue: '#5b2a6e', text: 'Deal 9. Gain 1 Energy per open bloom.', seed: 'SEED → +10 NEXT ROOM' },
-  { name: 'Ember Bloom', cost: 2, dmg: 22, art: '✿', hue: '#e07a2a', text: 'Deal 22. Planted cards bloom twice.', seed: 'SEED → +14 NEXT ROOM' }
+  { name: 'Thorn Strike', cost: 1, dmg: 14, hue: '#b02020', text: 'Deal 14. Bloom 10.', seed: 'SEED → +10 NEXT ROOM' },
+  { name: 'Petal Guard', cost: 1, block: 16, hue: '#d96aa0', text: 'Block 16. Draw 1.', seed: 'SEED → +10 NEXT ROOM' },
+  { name: 'Root Snare', cost: 2, dmg: 18, hue: '#2c5b4a', text: 'Deal 18. Intent −6.', seed: 'SEED → +14 NEXT ROOM' },
+  { name: 'Moon Harvest', cost: 1, dmg: 9, hue: '#5b2a6e', text: 'Deal 9. +1 Energy.', seed: 'SEED → +10 NEXT ROOM' },
+  { name: 'Ember Bloom', cost: 2, dmg: 22, hue: '#e07a2a', text: 'Deal 22. Bloom ×2.', seed: 'SEED → +14 NEXT ROOM' }
 ];
 
 function freshState() {
@@ -29,7 +31,7 @@ function freshState() {
       { name: 'Bramble Wolf', hp: 38, max: 54, intent: 12, intentNext: 16, intentThen: 9, kind: 'attack', hue: '#3a5b2a', glyph: '♞' },
       { name: 'Thorn Knight', hp: 46, max: 62, intent: 9, intentNext: 9, intentThen: 18, kind: 'attack', hue: '#5b2a6e', glyph: '♜' }
     ],
-    lastHit: null
+    lastHit: { amount: 14, x: 742, y: 196 }
   };
 }
 let state = freshState();
@@ -51,7 +53,7 @@ function renderCombat() {
   const plan = planLine(state);
   const fc = intentForecast(state);
   const foes = state.foes.map((f, i) => `
-    <div class="foe" style="right:${190 + i * 185}px">
+    <div class="foe" style="right:${168 + i * 172}px">
       <div class="intent">${intentIcon(f.kind)} ${f.intent} <small>NEXT ${f.intentNext} → THEN ${f.intentThen}</small></div>
       ${foeSvg(f)}
       <div class="plate">${f.name} · ${f.hp}/${f.max}</div>
@@ -71,8 +73,9 @@ function renderCombat() {
     <div class="plan"><div class="stakes">EVERY CARD YOU DO NOT PLAY IS PLANTED — IT BLOOMS IN THE NEXT ROOM</div>
       <div class="line">${plan.html}</div>
       <div class="forecast">${fc.html} · ${lethalCheck(state)}</div></div>
-    <div class="seednote"><h4>PLANTED LAST ROOM</h4><p><b>${state.blooms.length} blooms open</b><br>worth <b>+${plan.bloom}</b> this turn.<br>End turn plants <b>${state.hand.length} seeds</b>.</p></div>
+    <div class="seednote"><h4>PLANTED LAST ROOM</h4><p><b>${state.blooms.length} blooms open</b><br>worth <b>+${plan.bloom}</b> this turn.<br>End turn plants <b>${state.hand.length} seeds</b>.</p>${charmStrip()}</div>
     <div class="keeper">${keeperSvg()}</div>
+    ${blockShield(state.block)}
     <div class="bloomrow">${blooms}</div>
     ${foes}
     ${state.lastHit ? damageFloater(state.lastHit.amount, state.lastHit.x, state.lastHit.y) : ''}
@@ -132,7 +135,8 @@ function renderMap() {
     <div class="panel mapwrap"><h4>THE VAULT GARDEN · 51 ROOMS · SEEDS PLANTED IN ROOM ${state.room} BLOOM IN ROOM ${state.room + 1}</h4>
       <h2>Room ${state.room} of 51 — ${BOSS_NAMES[6]} waits at 51</h2>
       <div class="mapgrid">${nodes}</div>
-      <p style="margin-top:12px;font-size:18px">✿ <b>${state.hand.length} seeds</b> planted here bloom next room for <b>+${state.hand.length * 6} to +${state.hand.length * 14}</b>. The map is part of your hand.</p></div>
+      <div class="maplegend"><span><i class="lg-done"></i>cleared</span><span><i class="lg-now"></i>you are here</span><span><i class="lg-planted"></i>seeds bloom here</span><span><i class="lg-boss"></i>boss at 51</span></div>
+      <p style="margin-top:9px;font-size:18px">✿ <b>${state.hand.length} seeds</b> planted here bloom next room for <b>+${state.hand.length * 6} to +${state.hand.length * 14}</b>. The map is part of your hand.</p></div>
     <div class="panel codex"><h4>CODEX — DEPTH YOU CAN COUNT</h4><h2>${c.counted} counted things</h2>
       <div class="row"><span>Cards</span><b>${c.cards}</b></div>
       <div class="row"><span>Card forms</span><b>${c.forms}</b></div>
@@ -151,6 +155,7 @@ function renderMenu() {
     <div class="panel menuwrap"><h4>A ROGUELIKE DECKBUILDER · ${c.cards} CARDS · ${c.rooms} ROOMS</h4>
       <h1>PETALVAULT</h1>
       <div class="tag">Every card you do not play is planted — and blooms in the next room.</div>
+      <div class="modes"><span class="modechip">Seedling · 51 rooms</span><span class="modechip on">Vault · 12 bosses</span><span class="modechip">Nightmare · intent +3</span></div>
       <div class="keepers">
         <div class="keepercard"><div class="face">${keeperPortrait('mira')}</div><h3>Mira, Seedkeeper</h3><p>Planted cards bloom for +4 more. Starts with Thorn Strike ×3.</p></div>
         <div class="keepercard"><div class="face">${keeperPortrait('nox')}</div><h3>Nox, Night Gardener</h3><p>Draw 1 whenever a bloom opens. Starts with Moon Harvest ×3.</p></div>
@@ -163,8 +168,8 @@ function renderMenu() {
 }
 function renderWon() {
   stage.innerHTML = `<div class="moon"></div><div class="hills"></div><div class="ground"></div>${backdropPainted()}${topbar()}
-    <div class="panel ledger"><div class="medal">♛</div><h4>RUN COMPLETE · ROOM 51 OF 51 · ${BOSS_NAMES[6].toUpperCase()} DEFEATED</h4>
-      <div class="score">7,480</div><p style="font-size:19px">GRADE <b>A</b> · seeds planted 96 · blooms opened 88 · cards played 141</p>
+    <div class="panel ledger">${fallingPetals()}${victoryLaurel()}<div class="medal">♛</div><h4>RUN COMPLETE · ROOM 51 OF 51 · ${BOSS_NAMES[6].toUpperCase()} DEFEATED</h4>
+      <div class="score">7,480<span class="gradeseal">A</span></div><p style="font-size:19px">GRADE <b>A</b> · seeds planted 96 · blooms opened 88 · cards played 141</p>
       <div class="cols">
         <div class="col"><h4>THE GARDEN LEDGER</h4>
           <div class="row"><span>Rooms cleared</span><b>51/51</b></div>

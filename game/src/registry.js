@@ -165,4 +165,6 @@ import './rooms/shop-sells-seeds-and-charms.js';
 import './rooms/treasure-room-holds-a-charm.js';
 import './save/run-saves-in-the-browser.js';
 import './save/seeded-run-you-can-replay.js';
-export const SYSTEM_COUNT = 172;
+import './art/victory-laurel-and-falling-petals.js';
+import './feel/block-shield-you-can-see.js';
+export const SYSTEM_COUNT = 174;

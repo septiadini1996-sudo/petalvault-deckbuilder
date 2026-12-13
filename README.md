@@ -9,6 +9,6 @@ A roguelike deckbuilder where your hand and the map are one plan: every card you
 - PLAN line printed every turn: HIT + BLOOM = total, then how many seeds you plant.
 - Enemy intent forecast three turns deep: NOW, NEXT, THEN, and what you take after block.
 - Depth you can count: 480 cards (960 forms), 160 charms, 120 foes, 12 bosses, 96 events, 51 rooms a run, summed from the data itself in the codex panel.
-- 172 one-task system files, named for what they do.
+- 174 one-task system files, named for what they do.
 
 Play: open `game/index.html` in a desktop browser. Click a card to play it, END TURN to plant the rest.
