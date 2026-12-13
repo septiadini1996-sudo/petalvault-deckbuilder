@@ -3,6 +3,7 @@
 // storybook art at contact-sheet size instead of flat glyph blobs.
 import { brushDefs, keeperBrushwork, foeBrushwork, portraitBrushwork } from './brushstrokes-you-can-see.js';
 import { keeperLuxury, foeLuxury, portraitLuxury } from './figures-with-jewels-and-velvet.js';
+import { foeMenace } from './boss-that-looks-evil.js';
 
 export function keeperPainted() {
   return `<svg viewBox="0 0 170 230" width="170" height="230" aria-label="Mira the seedkeeper">
@@ -108,6 +109,7 @@ export function foePainted(foe) {
   <path d="M118 84 C128 112 134 140 136 160" stroke="rgba(255,230,170,.45)"
         stroke-width="4" fill="none" stroke-linecap="round"/>
   ${foeLuxury(wolf)}
+  ${foeMenace(wolf)}
   </svg>`;
 }
 

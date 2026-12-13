@@ -9,6 +9,7 @@ A roguelike deckbuilder where your hand and the map are one plan: every card you
 - Two plans printed every turn: Plan A is the best strike the energy in hand can pay for plus blooms; Plan B plants the whole hand for its printed seed value next room.
 - Enemy intent forecast three turns deep: NOW, NEXT, THEN, what you take after block, and your HP before and after.
 - Depth you can count: 480 cards (960 forms), 160 charms, 120 foes, 12 bosses, 96 events, 51 rooms, 48 garden laws, 24 keeper vows and 60 room twists — 2,011 counted things, summed from the data itself in the codex panel.
-- 188 one-task system files, named for what they do.
+- The final boss is a character, not a heading: The Hungry Hedge looms behind the cover fight with glowing red eyes and a fang-filled maw, glares from the map and menu with its HP and three-turn intent printed, and lies stamped DEFEATED in the victory ledger.
+- 189 one-task system files, named for what they do.
 
 Play: open `game/index.html` in a desktop browser. Click a card to play it, END TURN to plant the rest.

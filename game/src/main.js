@@ -18,6 +18,7 @@ import { keeperStats } from './keepers/keeper-stats-in-numbers.js';
 import { continueRow } from './save/continue-run-and-daily-seed.js';
 import { mvpStrip } from './reward/mvp-card-of-the-run.js';
 import { unlockProgress } from './depth/unlock-progress-you-can-count.js';
+import { bossLooming, bossStrip, bossDefeated } from './art/boss-that-looks-evil.js';
 
 const stage = document.getElementById('stage');
 const params = new URLSearchParams(location.search);
@@ -79,7 +80,7 @@ function renderCombat() {
       <p>${c.text}</p><div class="seed">${c.seed}</div>
     </button>`).join('');
   stage.innerHTML = `
-    <div class="moon"></div><div class="hills"></div><div class="ground"></div>${backdropPainted()}
+    <div class="moon"></div><div class="hills"></div><div class="ground"></div>${backdropPainted()}${bossLooming()}
     ${topbar()}
     <div class="plan"><div class="stakes">EVERY CARD YOU DO NOT PLAY IS PLANTED — IT BLOOMS IN THE NEXT ROOM</div>
       <div class="line">${plan.html}</div>
@@ -148,7 +149,7 @@ function renderMap() {
       <div class="mapgrid">${nodes}</div>
       <div class="maplegend"><span><i class="lg-done"></i>cleared</span><span><i class="lg-now"></i>you are here</span><span><i class="lg-planted"></i>seeds bloom here</span><span><i class="lg-boss"></i>boss at 51</span></div>
       <p style="margin-top:7px;font-size:17px">✿ <b>${state.hand.length} seeds</b> planted here bloom next room for <b>+${twoPlans(state).nextBloom}</b>. The map is part of your hand.</p>
-      ${eliteRouteStrip(state)}</div>
+      ${eliteRouteStrip(state)}${bossStrip()}</div>
     <div class="panel codex"><h4>CODEX — COUNTED DEPTH</h4><h2>${c.counted.toLocaleString('en-US')} counted things</h2>
       <div class="row"><span>Cards</span><b>${c.cards}</b></div>
       <div class="row"><span>Card forms</span><b>${c.forms}</b></div>
@@ -169,6 +170,7 @@ function renderMenu() {
       <h1>PETALVAULT</h1>
       <div class="tag">Every card you do not play is planted — and blooms in the next room.</div>
       <div class="modes"><span class="modechip">Seedling · 51 rooms</span><span class="modechip on">Vault · 12 bosses</span><span class="modechip">Nightmare · intent +3</span></div>
+      ${bossStrip()}
       <div class="keepers">
         <div class="keepercard"><div class="face">${keeperPortrait('mira')}</div><h3>Mira, Seedkeeper</h3><p>Planted cards bloom for +4 more. Starts with Thorn Strike ×3.</p>${keeperStats('mira')}</div>
         <div class="keepercard"><div class="face">${keeperPortrait('nox')}</div><h3>Nox, Night Gardener</h3><p>Draw 1 whenever a bloom opens. Starts with Moon Harvest ×3.</p>${keeperStats('nox')}</div>
@@ -183,7 +185,7 @@ function renderMenu() {
 }
 function renderWon() {
   stage.innerHTML = `<div class="moon"></div><div class="hills"></div><div class="ground"></div>${backdropPainted()}${topbar(false)}
-    <div class="panel ledger">${fallingPetals()}${victoryLaurel()}<div class="medal">♛</div><h4>RUN COMPLETE · ROOM 51 OF 51 · ${BOSS_NAMES[6].toUpperCase()} DEFEATED</h4>
+    <div class="panel ledger">${bossDefeated()}${fallingPetals()}${victoryLaurel()}<div class="medal">♛</div><h4>RUN COMPLETE · ROOM 51 OF 51 · ${BOSS_NAMES[6].toUpperCase()} DEFEATED</h4>
       <div class="score">7,480<span class="gradeseal">A</span></div><p style="font-size:19px">GRADE <b>A</b> · seeds planted 96 · blooms opened 88 · cards played 141</p>
       <div class="cols">
         <div class="col"><h4>THE GARDEN LEDGER</h4>

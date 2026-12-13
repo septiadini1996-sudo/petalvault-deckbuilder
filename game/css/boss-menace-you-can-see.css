@@ -1,0 +1,53 @@
+/* Boss menace you can see: The Hungry Hedge looms behind the cover
+   fight with its eyes over the foes, glares from a strip on the map
+   and menu, and lies stamped DEFEATED in the ledger. Every strip is
+   one line, nowrap, and sized to leave the panels it joins unclipped. */
+
+/* Cover: looming boss behind the foes, chip naming it under the plan */
+.bossloom{position:absolute;right:96px;top:74px;width:368px;height:340px;z-index:1;
+  filter:drop-shadow(0 18px 22px rgba(0,0,0,.65));pointer-events:none}
+.bossloom svg{width:368px;height:340px}
+.bosschip{position:absolute;left:41%;top:58px;transform:translateX(-50%);
+  background:#2a0a18;color:#ffb0a0;border:2px solid #b02020;border-radius:999px;
+  padding:3px 14px;font-size:13px;font-weight:bold;letter-spacing:1.2px;
+  white-space:nowrap;box-shadow:0 4px 12px rgba(0,0,0,.55)}
+
+/* Map and menu strip: portrait left, name and numbers one line each */
+.bossstrip{display:flex;align-items:center;gap:12px;margin-top:8px;
+  background:linear-gradient(90deg,#2a0a18,#3a1030);color:#ffe9b0;
+  border:2px solid #b02020;border-radius:12px;padding:5px 14px 5px 8px;
+  text-align:left;position:relative;z-index:2}
+.bossface{width:58px;height:54px;flex:none}
+.bossface svg{width:58px;height:54px}
+.bosstext b{font-size:17px;letter-spacing:.6px;color:#ffb0a0;white-space:nowrap}
+.bosstext span{display:block;font-size:14.5px;white-space:nowrap}
+.bosstext span b{font-size:16px;color:#fff}
+
+/* Map room reclaimed from the grid so the strip fits the panel */
+.mapgrid{gap:6px;margin-top:9px}
+.node{height:42px}
+
+/* Menu room reclaimed from title and keeper cards */
+.menuwrap{top:38px;padding:12px 32px}
+.menuwrap h1{font-size:44px}
+.menuwrap .tag{margin:3px 0 8px}
+.keepers{margin:8px 0}
+.keepercard{padding:8px}
+.keepercard .face svg{width:70px;height:70px}
+.menuwrap .bossstrip{justify-content:center;margin:0 auto 8px;width:560px}
+
+/* Won: defeated boss in the ledger corner, stamp across it */
+.bossdead{position:absolute;left:8px;top:88px;width:104px;height:96px;z-index:1;
+  transform:rotate(-7deg);opacity:.96;pointer-events:none}
+.bossdead svg{width:104px;height:96px}
+.deadstamp{position:absolute;left:50%;top:56%;transform:translate(-50%,-50%) rotate(-14deg);
+  border:3px solid #b02020;color:#b02020;border-radius:8px;padding:2px 12px;
+  font-size:15px;font-weight:bold;letter-spacing:3px;background:rgba(255,248,230,.82);
+  white-space:nowrap}
+
+/* Menu fit: boss strip joins without pushing continue off-frame */
+.bossface{width:48px;height:44px}
+.bossface svg{width:48px;height:44px}
+.startbtn{font-size:21px;padding:9px 30px}
+.keepercard h3{font-size:19px}
+.keepercard p{font-size:13.5px}
