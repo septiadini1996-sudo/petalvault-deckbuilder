@@ -26,9 +26,9 @@ export function victoryLaurel() {
 // Falling petals scattered across the won panel, denser near the score.
 export function fallingPetals() {
   const spots = [
-    [70, 60, -24], [150, 34, 18], [250, 74, -12], [660, 44, 22], [750, 84, -18],
-    [700, 180, 14], [96, 190, 20], [180, 430, -16], [640, 440, 18], [740, 360, -22],
-    [60, 330, 12], [330, 30, -20], [520, 28, 16], [430, 452, -14]
+    [36, 44, -24], [120, 26, 18], [700, 30, -12], [762, 58, 22], [786, 150, -18],
+    [24, 150, 14], [30, 300, 20], [788, 300, -16], [770, 452, 18], [44, 462, -22],
+    [210, 22, 12], [560, 20, -20], [790, 400, 16], [26, 400, -14]
   ];
   return spots.map(([x, y, r], i) =>
     `<span class="petalfall" style="left:${x}px;top:${y}px;transform:rotate(${r}deg);opacity:${i % 3 ? .55 : .85}"></span>`

@@ -1,0 +1,73 @@
+/* Visual audit layer: every chip, banner, panel and button keeps its
+   text inside its own border in all four frames. Nothing wraps out of
+   a pill, nothing collides with the text beside it. Additive. */
+
+/* Stage 1 — top bar chips never spill */
+.topbar{gap:7px;padding:0 10px}
+.topbar .logo{font-size:23px;letter-spacing:2px;white-space:nowrap}
+.chip{white-space:nowrap;padding:3px 8px;font-size:13.5px}
+.chip b{font-size:17px}
+
+/* Stage 2 — PLAN banner contained */
+.plan{max-width:920px;padding:8px 18px 9px}
+.plan .stakes{font-size:14px;letter-spacing:2px;white-space:nowrap}
+.plan .line{font-size:26px;white-space:nowrap}
+.plan .forecast{font-size:16px;white-space:nowrap}
+
+/* Stage 3 — cover cards: seed strip, rarity, cost inside the card */
+.card .seed{white-space:nowrap;font-size:9.5px;letter-spacing:.2px;padding:3px 4px}
+.rarity{white-space:nowrap;font-size:9.5px;padding:1px 6px}
+.card h3{max-width:96px}
+.card p{white-space:normal;overflow:hidden}
+
+/* Stage 4 — foe intent, status, plate, bloom chips, end turn */
+.intent{white-space:nowrap;font-size:16px;padding:2px 10px}
+.intent small{font-size:11.5px;white-space:nowrap}
+.foestatus{white-space:nowrap;font-size:12px}
+.foe .plate{white-space:nowrap;font-size:14.5px}
+.bloom{width:44px;font-size:9.5px;overflow:hidden}
+.endturn{white-space:nowrap}
+.endturn small{white-space:nowrap}
+.seednote h4{white-space:nowrap;font-size:13px;letter-spacing:.5px}
+.hand{left:57%}
+.piles{left:10px;gap:7px}
+.pile{padding:6px 8px;font-size:13px}
+.charms small{white-space:nowrap;font-size:10.5px}
+.energy span{white-space:nowrap}
+.pile{white-space:nowrap}
+
+/* Stage 5 — map headings, nodes, legend, route strip one line each */
+.mapwrap h4{white-space:nowrap;font-size:13.5px;letter-spacing:1.2px}
+.mapwrap h2{white-space:nowrap;font-size:24px;letter-spacing:.4px}
+.node small{white-space:nowrap;font-size:9.5px}
+.maplegend{white-space:nowrap;gap:10px;font-size:12.5px}
+.mapwrap p{font-size:16px}
+.routestrip{white-space:nowrap;font-size:12.5px;padding:6px 6px}
+
+/* Stage 6 — codex headings, rows, total, unlock bar contained */
+.codex h4{white-space:nowrap;font-size:14px;letter-spacing:1.4px}
+.codex h2{white-space:nowrap;font-size:25px}
+.codex .row span,.codex .row b{white-space:nowrap}
+.codex .total{white-space:nowrap;font-size:16px}
+.unlock small{white-space:nowrap;font-size:11.5px}
+
+/* Stage 7 — menu modes, keeper stats, buttons one line each */
+.menuwrap h4{white-space:nowrap}
+.modechip{white-space:nowrap;font-size:14px;padding:4px 12px}
+.keepercard h3{white-space:nowrap;font-size:19px}
+.keeperstats{white-space:nowrap;font-size:12.5px}
+.continuerow{width:100%}
+.continuebtn{white-space:nowrap;font-size:15px;padding:10px 16px}
+.dailychip{white-space:nowrap;font-size:13px;padding:7px 12px}
+.menuwrap>p{white-space:nowrap;font-size:14px;margin-top:6px!important}
+.startbtn{white-space:nowrap}
+
+/* Stage 8 — won ledger: petals behind text, strips one line */
+.petalfall{z-index:0;opacity:.32!important}
+.ledger h4,.ledger .score,.ledger>p,.ledger .cols,.mvpstrip{position:relative;z-index:2}
+.ledger h4{white-space:nowrap;font-size:14px;letter-spacing:1.6px}
+.ledger .col h4{font-size:13.5px;letter-spacing:1.2px}
+.ledger .col .row span,.ledger .col .row b{white-space:nowrap}
+.mvpstrip{flex-wrap:nowrap}
+.mvpcard,.mvpcharms{white-space:nowrap;font-size:13.5px;padding:7px 10px}
+.footer{white-space:nowrap;font-size:15px}

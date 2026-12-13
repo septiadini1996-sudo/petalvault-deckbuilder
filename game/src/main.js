@@ -142,13 +142,13 @@ function renderMap() {
     return `<div class="node ${cls}${planted}">${g}<small>${i} ${label}</small></div>`;
   }).join('');
   stage.innerHTML = `<div class="moon"></div><div class="hills"></div><div class="ground"></div>${backdropPainted()}${topbar()}
-    <div class="panel mapwrap"><h4>THE VAULT GARDEN · 51 ROOMS · SEEDS PLANTED IN ROOM ${state.room} BLOOM IN ROOM ${state.room + 1}</h4>
+    <div class="panel mapwrap"><h4>THE VAULT GARDEN · 51 ROOMS · SEEDS BLOOM NEXT ROOM</h4>
       <h2>Room ${state.room} of 51 — ${BOSS_NAMES[6]} waits at 51</h2>
       <div class="mapgrid">${nodes}</div>
       <div class="maplegend"><span><i class="lg-done"></i>cleared</span><span><i class="lg-now"></i>you are here</span><span><i class="lg-planted"></i>seeds bloom here</span><span><i class="lg-boss"></i>boss at 51</span></div>
       <p style="margin-top:7px;font-size:17px">✿ <b>${state.hand.length} seeds</b> planted here bloom next room for <b>+${state.hand.length * 6} to +${state.hand.length * 14}</b>. The map is part of your hand.</p>
       ${eliteRouteStrip(state)}</div>
-    <div class="panel codex"><h4>CODEX — DEPTH YOU CAN COUNT</h4><h2>${c.counted.toLocaleString('en-US')} counted things</h2>
+    <div class="panel codex"><h4>CODEX — COUNTED DEPTH</h4><h2>${c.counted.toLocaleString('en-US')} counted things</h2>
       <div class="row"><span>Cards</span><b>${c.cards}</b></div>
       <div class="row"><span>Card forms</span><b>${c.forms}</b></div>
       <div class="row"><span>Charms</span><b>${c.charms}</b></div>
