@@ -1,0 +1,71 @@
+/* Light clean canvas: the painted feel stays, the dirt goes.
+   Eight stages, each one lightening a surface the deep texture
+   had made heavy, so numbers land clean at contact-sheet size. */
+
+/* Stage 1 — global impasto overlay thinned to a whisper. */
+body::before, body::after,
+#stage::before, #stage::after {
+  opacity: 0.16 !important;
+  mix-blend-mode: soft-light !important;
+}
+
+/* Stage 2 — panels back to clean cream paper, no canvas weave
+   crawling under the numbers. */
+.panel, .seednote, .keepercard, .ledger, .codex,
+.menuwrap, .mapwrap, .plan {
+  background-image: linear-gradient(180deg, #fdf6df, #f6e8c3) !important;
+  background-size: 100% 100% !important;
+  background-repeat: no-repeat !important;
+  box-shadow: 0 3px 10px rgba(43, 20, 64, 0.35),
+    inset 0 0 0 1px rgba(146, 104, 32, 0.35) !important;
+}
+
+/* Stage 3 — cards clean again: bright faces, calm art windows,
+   seed strip readable in one glance. */
+.card {
+  background-image: linear-gradient(180deg, #fffaf0, #f3e3ba) !important;
+  background-size: 100% 100% !important;
+  background-repeat: no-repeat !important;
+  filter: none !important;
+}
+.card .art { filter: saturate(1.08) contrast(1.02) !important; }
+.card .seed { text-shadow: none !important; }
+
+/* Stage 4 — figures lose the grit: gentle colour, soft ground
+   shadow, silhouettes readable from across the room. */
+.keeper, .foe, .bossloom, .keepercard .face {
+  filter: saturate(1.06) contrast(1.03)
+    drop-shadow(0 4px 5px rgba(30, 10, 50, 0.35)) !important;
+}
+
+/* Stage 5 — the night garden breathes again: brighter hills,
+   lighter ground, moon halo kept but no longer muddy. */
+.backdrop, .hills, .ground {
+  filter: brightness(1.14) saturate(0.96) !important;
+}
+.moon { filter: brightness(1.1) !important; }
+
+/* Stage 6 — menu title stands up: deep violet letters with a
+   thin gold edge instead of pale gilt swallowed by texture. */
+.menuwrap h1 {
+  color: #3d1a63 !important;
+  -webkit-text-fill-color: #3d1a63 !important;
+  background: none !important;
+  text-shadow: 0 1px 0 #e9c766, 0 3px 6px rgba(61, 26, 99, 0.35) !important;
+  letter-spacing: 0.06em;
+}
+
+/* Stage 7 — won frame: laurel and score carry the top, ledger
+   rows crisp, no aged-canvas noise over the arithmetic. */
+.laurel { transform: scale(1.18); transform-origin: center bottom; }
+.score, .ledger .row, .ledger .total { text-shadow: none !important; }
+.gradeseal { filter: saturate(1.1) !important; }
+
+/* Stage 8 — every chip and small line crisp: clean fills,
+   no text-shadow blur, numbers first. */
+.chip, .modechip, .dailychip, .lawchip, .bosschip,
+.foestatus, .intent, .rarity, .nextroom, .routestrip {
+  text-shadow: none !important;
+  filter: none !important;
+}
+.topbar .chip, .footer { text-shadow: none !important; }
