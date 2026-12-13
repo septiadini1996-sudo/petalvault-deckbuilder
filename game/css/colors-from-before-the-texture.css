@@ -1,0 +1,63 @@
+/* Colours from before the texture: when the painted grain was removed,
+   it took the warm colour layer with it — panels went pale, cards lost
+   their honey edge, the menu title turned cold. This layer puts back
+   exactly those colours and nothing else: no grain, no weave, no
+   speckle, no varnish. Eight restorations, smooth gradients only:
+   1 panels warm cream again, honey at the foot, gold inner ring
+   2 cards honey-edged, art windows ringed in pale gold
+   3 keeper cards lit from above with a soft gold wash
+   4 the menu title back to warm violet over a gold shadow
+   5 the garden ground and moon back to their warm night tones
+   6 the END TURN button back to lit gold
+   7 chips, nodes and piles back to their deeper shadows
+   8 the ledger and codex share the same warm paper as every panel */
+
+/* 1 — panels, seed note and plan banner: warm cream, honey foot */
+.panel,.seednote,.plan,.ledger,.codex{
+  background-image:linear-gradient(170deg,#fff8e6,#f0d9a8);
+  box-shadow:inset 0 0 0 2px #fff3d6,
+    inset 0 0 0 5px rgba(201,162,77,.65),
+    0 14px 28px rgba(0,0,0,.5)}
+
+/* 2 — cards: cream face deepening to honey, pale gold art ring */
+.card{
+  background-image:linear-gradient(165deg,#fff8e6,#f3dfae 70%,#e8cb8d)}
+.card .art{
+  box-shadow:inset 0 0 0 2px rgba(255,243,214,.8),
+    0 3px 7px rgba(0,0,0,.35)}
+
+/* 3 — keeper cards: gold light falling from the top edge */
+.keepercard{
+  background-image:
+    radial-gradient(circle at 50% 0,rgba(255,217,122,.35),transparent 55%),
+    linear-gradient(#fffdf4,#f6ead2)}
+
+/* 4 — menu title: warm violet standing on its gold shadow */
+.menuwrap h1{color:#5b2a6e;
+  text-shadow:0 3px 0 #e8cb8d,0 6px 14px rgba(90,40,120,.35)}
+
+/* 5 — garden: warm light pooled on deep green, cratered gold moon */
+.ground{background:
+  radial-gradient(ellipse at 50% 0,rgba(255,226,160,.20),transparent 55%),
+  linear-gradient(#274d3d,#173528 55%,#0f271c)}
+.moon{background:
+  radial-gradient(circle at 36% 32%,#fff6d8 0 18%,transparent 19%),
+  radial-gradient(circle at 62% 58%,rgba(190,140,70,.45) 0 12%,transparent 13%),
+  radial-gradient(circle at 38% 34%,#fff6d8,#f3cf8a 58%,#d9a95c)}
+
+/* 6 — END TURN: gold lit from its upper left, as before */
+.endturn{
+  background-image:
+    radial-gradient(circle at 30% 24%,rgba(255,255,255,.55),transparent 42%),
+    linear-gradient(#ffd97a,#e8a93d)}
+
+/* 7 — chips, nodes, piles: the deeper shadows they used to cast */
+.node{box-shadow:inset 0 2px 0 rgba(255,255,255,.25),
+  0 3px 6px rgba(0,0,0,.35)}
+.chip{box-shadow:inset 0 1px 0 #fff,0 3px 6px rgba(0,0,0,.35)}
+.pile{box-shadow:inset 0 0 0 2px #fff3d6,0 6px 12px rgba(0,0,0,.4)}
+
+/* 8 — figures keep their true colours; only the warm ground
+   shadow under them returns to its old depth */
+.keeper svg,.foe svg,.keepercard .face svg,.bossloom{
+  filter:drop-shadow(0 12px 10px rgba(0,0,0,.5))}
